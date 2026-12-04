@@ -434,6 +434,8 @@ var SUN_HOURS=5, DEFAULT_RATE=0.047;
 // Thabok and Phonsavanh share ONE energy meter: the meter total is split by installed capacity (2.5 : 2 MW)
 var SHARED=['Thabok','Phonsavanh'];
 var AVAIL_HOURS=12; // daylight hours per day used for Availability
+// Trial / commissioning periods: energy is shown, but NO revenue is counted (add more lines if needed)
+var NO_REVENUE=[{p:'Phonsavanh',from:'2026-10-01',to:'2026-10-31'}];
 var LOCAL_PW='o&m2026'; // preview mode only – with API_URL set, the password is checked by Apps Script
 var PLAN_COLOR='#b9b7ae';
 
@@ -470,7 +472,7 @@ lo:{appTitle:'ແດຊບອດການຜະລິດ ໂຊລ່າຟາ�
  sharedTag:'🔗 ກົງເຕີລວມ',meterCol:'ກົງເຕີລວມ (kWh)',errOnline:'ເລືອກຢ່າງໜ້ອຍ 1 ໂຄງການທີ່ຜະລິດ',confirmDelShared:'ລຶບຂໍ້ມູນ ທ່າບົກ ແລະ ໂພນສະຫວັນ ວັນທີ {0} ?',
  editingShared:'ກຳລັງແກ້ໄຂຂໍ້ມູນກົງເຕີລວມ ວັນທີ {0} · ທ່າບົກ ແລະ ໂພນສະຫວັນ ຈະຖືກອັບເດດພ້ອມກັນ',newShared:'ໃສ່ຄ່າພະລັງງານລວມຈາກກົງເຕີ · ລະບົບຈະແບ່ງໃຫ້ ທ່າບົກ ແລະ ໂພນສະຫວັນ ອັດຕະໂນມັດ',
  tblShared:'ໝາຍເຫດ: ຕົວເລກຂອງ{0} ແມ່ນພະລັງງານລວມຈາກກົງເຕີທີ່ໃຊ້ຮ່ວມກັນ (ທ່າບົກ + ໂພນສະຫວັນ) ທີ່ຈັດສັນຕາມສັດສ່ວນການຜະລິດ Inverter ຈາກ App SolisCloud; ມື້ທີ່ບໍ່ມີຂໍ້ມູນ SolisCloud ໃຊ້ອັດຕາສ່ວນກຳລັງຕິດຕັ້ງ {1} ({2} MW ÷ 4.5 MW). ໃນເດືອນນີ້: ແບ່ງຕາມ Inverter {3} ມື້ · ແບ່ງຕາມກຳລັງຕິດຕັ້ງ {4} ມື້.',
- planShared:'ທ່າບົກ ແລະ ໂພນສະຫວັນ ໃຊ້ກົງເຕີນັບໄຟຮ່ວມກັນ: ຕົວເລກຕົວຈິງແມ່ນພະລັງງານລວມຈາກກົງເຕີ ຈັດສັນຕາມສັດສ່ວນ Inverter (SolisCloud) ຫຼື ກຳລັງຕິດຕັ້ງ',tipMeter:'ກົງເຕີລວມ',targetEach:"ເປົ້າແຕ່ລະໂຄງການ (ສີຕາມໂຄງການ)",targetOne:"ເປົ້າ {0} kWh",kPfHint:"ຖານ MW ຕົວຈິງ × 5 ຊມ",perfTitle:"ຕົວຊີ້ວັດປະສິດທິພາບ · {0}",perfHint:"ທຽບລະຫວ່າງໂຄງການ ຕາມມາດຕະຖານສາກົນ",cDays:"ມື້ໃນຊ່ວງ / ມີຂໍ້ມູນ",missDays:"ບໍ່ມີຂໍ້ມູນ {0} ມື້ (ນັບເປັນຢຸດ)",perfPeriod:"<b>ຊ່ວງຄິດໄລ່:</b> ນັບທຸກມື້ໃນປະຕິທິນ ຕັ້ງແຕ່ມື້ທີ 1 ຂອງເດືອນ (ຫຼື ມື້ທີ່ໂຄງການເລີ່ມຜະລິດ) ຫາ ມື້ທີ່ມີຂໍ້ມູນລ່າສຸດ ({0}). ມື້ທີ່ບໍ່ມີການບັນທຶກ ຖືວ່າບໍ່ໄດ້ຜະລິດ ແລະ ຢຸດ 12 ຊມ. ໃຫ້ພະນັກງານບັນທຶກມື້ທີ່ຢຸດທຸກມື້ ເປັນ 0 kWh ພ້ອມເຫດຂັດຂ້ອງ ແລະ ຊົ່ວໂມງຢຸດ.",cPf:"Plant Factor (MW × 5 ຊມ)",cCf:"Capacity Factor (24 ຊມ)",cSy:"Specific Yield (kWh/kWp)",cSyd:"kWh/kWp/ມື້",cPr:"Performance Ratio",cAv:"Availability",cDt:"ຊົ່ວໂມງຢຸດ",allTotal:"ລວມທຸກໂຄງການ",perfDefs:"<b>Plant Factor</b> = kWh ÷ (kW ຕິດຕັ້ງ × 5 ຊມ × ມື້ທີ່ຜະລິດ) · <b>Capacity Factor</b> = kWh ÷ (kW × 24 ຊມ × ມື້ໃນປະຕິທິນ) · <b>Specific Yield</b> = kWh ÷ kWp · <b>PR</b> = kWh ÷ (kWp × Irradiation kWh/m²), ຄິດສະເພາະມື້ທີ່ມີຄ່າ Irradiation · <b>Availability</b> = 1 − ຊົ່ວໂມງຢຸດ ÷ (ມື້ໃນປະຕິທິນ × {0} ຊມ). ມື້ທີ່ຜະລິດ 0 kWh ແລະ ມີເຫດຂັດຂ້ອງ ແຕ່ບໍ່ໄດ້ໃສ່ຊົ່ວໂມງຢຸດ ຈະນັບເປັນຢຸດໝົດມື້.",noIrr:"ຍັງບໍ່ມີ Irradiation",invKwh:"SolisCloud kWh (ບໍ່ບັງຄັບ)",dtH:"ຊົ່ວໂມງຢຸດ (h)",dtHint:"ຊົ່ວໂມງຢຸດ (h)",methodCap:"ແບ່ງຕາມກຳລັງຕິດຕັ້ງ (55.56% : 44.44%)",methodInv:"ແບ່ງຕາມສັດສ່ວນການຜະລິດ Inverter ຈາກ SolisCloud",irrLbl:"Irradiation (kWh/m²/ມື້)"},
+ planShared:'ທ່າບົກ ແລະ ໂພນສະຫວັນ ໃຊ້ກົງເຕີນັບໄຟຮ່ວມກັນ: ຕົວເລກຕົວຈິງແມ່ນພະລັງງານລວມຈາກກົງເຕີ ຈັດສັນຕາມສັດສ່ວນ Inverter (SolisCloud) ຫຼື ກຳລັງຕິດຕັ້ງ',tipMeter:'ກົງເຕີລວມ',trialShort:'ທົດລອງລະບົບ',trialNote:'{0} ເດືອນ {1} ເປັນໄລຍະທົດລອງລະບົບ: ສະແດງແຕ່ພະລັງງານ, ບໍ່ຄິດໄລ່ລາຍຮັບ.',targetEach:"ເປົ້າແຕ່ລະໂຄງການ (ສີຕາມໂຄງການ)",targetOne:"ເປົ້າ {0} kWh",kPfHint:"ຖານ MW ຕົວຈິງ × 5 ຊມ",perfTitle:"ຕົວຊີ້ວັດປະສິດທິພາບ · {0}",perfHint:"ທຽບລະຫວ່າງໂຄງການ ຕາມມາດຕະຖານສາກົນ",cDays:"ມື້ໃນຊ່ວງ / ມີຂໍ້ມູນ",missDays:"ບໍ່ມີຂໍ້ມູນ {0} ມື້ (ນັບເປັນຢຸດ)",perfPeriod:"<b>ຊ່ວງຄິດໄລ່:</b> ນັບທຸກມື້ໃນປະຕິທິນ ຕັ້ງແຕ່ມື້ທີ 1 ຂອງເດືອນ (ຫຼື ມື້ທີ່ໂຄງການເລີ່ມຜະລິດ) ຫາ ມື້ທີ່ມີຂໍ້ມູນລ່າສຸດ ({0}). ມື້ທີ່ບໍ່ມີການບັນທຶກ ຖືວ່າບໍ່ໄດ້ຜະລິດ ແລະ ຢຸດ 12 ຊມ. ໃຫ້ພະນັກງານບັນທຶກມື້ທີ່ຢຸດທຸກມື້ ເປັນ 0 kWh ພ້ອມເຫດຂັດຂ້ອງ ແລະ ຊົ່ວໂມງຢຸດ.",cPf:"Plant Factor (MW × 5 ຊມ)",cCf:"Capacity Factor (24 ຊມ)",cSy:"Specific Yield (kWh/kWp)",cSyd:"kWh/kWp/ມື້",cPr:"Performance Ratio",cAv:"Availability",cDt:"ຊົ່ວໂມງຢຸດ",allTotal:"ລວມທຸກໂຄງການ",perfDefs:"<b>Plant Factor</b> = kWh ÷ (kW ຕິດຕັ້ງ × 5 ຊມ × ມື້ທີ່ຜະລິດ) · <b>Capacity Factor</b> = kWh ÷ (kW × 24 ຊມ × ມື້ໃນປະຕິທິນ) · <b>Specific Yield</b> = kWh ÷ kWp · <b>PR</b> = kWh ÷ (kWp × Irradiation kWh/m²), ຄິດສະເພາະມື້ທີ່ມີຄ່າ Irradiation · <b>Availability</b> = 1 − ຊົ່ວໂມງຢຸດ ÷ (ມື້ໃນປະຕິທິນ × {0} ຊມ). ມື້ທີ່ຜະລິດ 0 kWh ແລະ ມີເຫດຂັດຂ້ອງ ແຕ່ບໍ່ໄດ້ໃສ່ຊົ່ວໂມງຢຸດ ຈະນັບເປັນຢຸດໝົດມື້.",noIrr:"ຍັງບໍ່ມີ Irradiation",invKwh:"SolisCloud kWh (ບໍ່ບັງຄັບ)",dtH:"ຊົ່ວໂມງຢຸດ (h)",dtHint:"ຊົ່ວໂມງຢຸດ (h)",methodCap:"ແບ່ງຕາມກຳລັງຕິດຕັ້ງ (55.56% : 44.44%)",methodInv:"ແບ່ງຕາມສັດສ່ວນການຜະລິດ Inverter ຈາກ SolisCloud",irrLbl:"Irradiation (kWh/m²/ມື້)"},
 en:{appTitle:'Solar Farm Generation Dashboard',appSub:'ແດຊບອດການຜະລິດ ໂຊລ່າຟາມ',barTitle:'Solar Farm Generation',barSub:'Nampa · Thabok · Phonsavanh',
  previewBadge:'Preview mode · not connected to Google Sheet',loading:'⏳ Loading...',addData:'＋ Add data',switchMode:'Switch mode',viewer:'👁 Viewer',staff:'🔧 O&M Staff',
  allProjects:'All projects',allMonths:'All months',all:'All',thisMonth:'This month',
@@ -499,7 +501,7 @@ en:{appTitle:'Solar Farm Generation Dashboard',appSub:'ແດຊບອດກາ�
  sharedTag:'🔗 Shared meter',meterCol:'Meter total (kWh)',errOnline:'Select at least one generating plant',confirmDelShared:'Delete Thabok and Phonsavanh data for {0}?',
  editingShared:'Editing shared-meter data for {0} · Thabok and Phonsavanh are updated together',newShared:'Enter the shared meter total · it is split between Thabok and Phonsavanh automatically',
  tblShared:'Note: {0} figures are the shared meter total (Thabok + Phonsavanh) allocated by the inverter output ratio from the SolisCloud app; days without SolisCloud data use the installed capacity ratio {1} ({2} MW ÷ 4.5 MW). This month: inverter split {3} days · capacity split {4} days.',
- planShared:'Thabok and Phonsavanh share one meter: actuals are the meter total allocated by inverter output (SolisCloud) or installed capacity',tipMeter:'Shared meter',targetEach:"Target per project (project colour)",targetOne:"Target {0} kWh",kPfHint:"basis: actual MW × 5 h",perfTitle:"Performance indicators · {0}",perfHint:"Compare projects using international metrics",cDays:"Days in period / with data",missDays:"{0} days without data (counted as down)",perfPeriod:"<b>Period:</b> every calendar day from the 1st of the month (or the plant’s first generation day) to the latest data date ({0}). Days with no record are treated as no generation and 12 h downtime. Staff should record every outage day as 0 kWh with an incident note and downtime hours.",cPf:"Plant Factor (MW × 5 h)",cCf:"Capacity Factor (24 h)",cSy:"Specific Yield (kWh/kWp)",cSyd:"kWh/kWp/day",cPr:"Performance Ratio",cAv:"Availability",cDt:"Downtime h",allTotal:"All projects",perfDefs:"<b>Plant Factor</b> = kWh ÷ (installed kW × 5 h × producing days) · <b>Capacity Factor</b> = kWh ÷ (kW × 24 h × calendar days) · <b>Specific Yield</b> = kWh ÷ kWp · <b>PR</b> = kWh ÷ (kWp × irradiation kWh/m²), only days with irradiation · <b>Availability</b> = 1 − downtime h ÷ (calendar days × {0} h). A 0 kWh day with an incident note and no downtime entered counts as a full-day outage.",noIrr:"No irradiation yet",invKwh:"SolisCloud kWh (optional)",dtH:"Downtime (h)",dtHint:"Downtime (h)",methodCap:"Split by installed capacity (55.56% : 44.44%)",methodInv:"Split by inverter output ratio from SolisCloud",irrLbl:"Irradiation (kWh/m²/day)"}
+ planShared:'Thabok and Phonsavanh share one meter: actuals are the meter total allocated by inverter output (SolisCloud) or installed capacity',tipMeter:'Shared meter',trialShort:'Trial run',trialNote:'{0}, {1} is a system trial period: energy is shown but no revenue is counted.',targetEach:"Target per project (project colour)",targetOne:"Target {0} kWh",kPfHint:"basis: actual MW × 5 h",perfTitle:"Performance indicators · {0}",perfHint:"Compare projects using international metrics",cDays:"Days in period / with data",missDays:"{0} days without data (counted as down)",perfPeriod:"<b>Period:</b> every calendar day from the 1st of the month (or the plant’s first generation day) to the latest data date ({0}). Days with no record are treated as no generation and 12 h downtime. Staff should record every outage day as 0 kWh with an incident note and downtime hours.",cPf:"Plant Factor (MW × 5 h)",cCf:"Capacity Factor (24 h)",cSy:"Specific Yield (kWh/kWp)",cSyd:"kWh/kWp/day",cPr:"Performance Ratio",cAv:"Availability",cDt:"Downtime h",allTotal:"All projects",perfDefs:"<b>Plant Factor</b> = kWh ÷ (installed kW × 5 h × producing days) · <b>Capacity Factor</b> = kWh ÷ (kW × 24 h × calendar days) · <b>Specific Yield</b> = kWh ÷ kWp · <b>PR</b> = kWh ÷ (kWp × irradiation kWh/m²), only days with irradiation · <b>Availability</b> = 1 − downtime h ÷ (calendar days × {0} h). A 0 kWh day with an incident note and no downtime entered counts as a full-day outage.",noIrr:"No irradiation yet",invKwh:"SolisCloud kWh (optional)",dtH:"Downtime (h)",dtHint:"Downtime (h)",methodCap:"Split by installed capacity (55.56% : 44.44%)",methodInv:"Split by inverter output ratio from SolisCloud",irrLbl:"Irradiation (kWh/m²/day)"}
 };
 var LANG='lo';try{LANG=localStorage.getItem('solarLang')||'lo';}catch(e){}
 function t(k){var s=(I18N[LANG][k]!=null?I18N[LANG][k]:I18N.lo[k])||k,a=arguments;return s.replace(/\{(\d)\}/g,function(_,i){return a[+i+1];});}
@@ -608,7 +610,10 @@ function fmtK(n){n=+n;if(Math.abs(n)>=1e6)return (n/1e6).toFixed(2).replace(/\.?
 function pct(x){return (x*100).toFixed(2)+'%';}
 function gwh(k){return (k/1e6).toFixed(3);}
 function pf(r){return r.kwh/(PMAP[r.p].pfBase*SUN_HOURS);}
-function rev(r){return r.kwh*(r.rate||DEFAULT_RATE);}
+function isTrial(p,d){return NO_REVENUE.some(function(x){return x.p===p&&d>=x.from&&d<=x.to;});}
+function rateOf(r){return isTrial(r.p,r.d)?0:(r.rate||DEFAULT_RATE);}
+function rev(r){return r.kwh*rateOf(r);}
+function revCell(r){return isTrial(r.p,r.d)?'<span style="color:var(--ink3)">'+t('trialShort')+'</span>':fmt(rev(r),2);}
 function ym(d){return d.slice(0,7);}
 function daysIn(m){var a=m.split('-');return new Date(+a[0],+a[1],0).getDate();}
 function mLabel(m){var a=m.split('-');return MON[LANG][+a[1]]+' '+a[0];}
@@ -735,7 +740,7 @@ function renderRevenue(){
   legend($('revLegend'),projLegend(ps));
   barChart($('chRev'),{cats:cats,catShort:cats.map(function(c){return +c.slice(8);}),series:series,height:230,yfmt:function(v){return '$'+fmtK(v);},
     tip:function(i){var c=cats[i],h='<b>'+dLabel(c)+' '+c.slice(0,4)+'</b>',sm=0,any=false;
-      ps.forEach(function(p){var r=K[p.id+'|'+c];if(!r)return;any=true;sm+=rev(r);h+=tipRow(p.hex,pName(p.id),'$'+fmt(rev(r),2)+' · '+fmt(r.kwh)+' kWh');});
+      ps.forEach(function(p){var r=K[p.id+'|'+c];if(!r)return;any=true;sm+=rev(r);h+=tipRow(p.hex,pName(p.id),(isTrial(r.p,r.d)?t('trialShort'):'$'+fmt(rev(r),2))+' · '+fmt(r.kwh)+' kWh');});
       if(any&&ps.length>1)h+='<div class="row" style="border-top:1px solid #444;margin-top:3px;padding-top:3px"><span>'+t('total')+'</span><span class="num">$'+fmt(sm,2)+'</span></div>';
       return any?h:h+'<div style="opacity:.7">'+t('noData')+'</div>';},
     onClick:function(i){if(S.staff)openEditor(S.proj==='all'?S.tblProj:S.proj,cats[i]);}});
@@ -765,7 +770,7 @@ function renderEvents(){
   var items=rs.map(function(r){cnt[r.p]=(cnt[r.p]||0)+1;
     var normal=median(S.recs.filter(function(x){return x.p===r.p&&ym(x.d)===ym(r.d)&&x.kwh>0&&!x.note;}).map(function(x){return x.kwh;}));
     var l=Math.max(0,normal-r.kwh);lost+=l;
-    return '<div class="ev'+(pf(r)<0.5?' crit':'')+'"><div class="h"><span><b>'+pName(r.p)+'</b> · '+dLabel(r.d)+' '+r.d.slice(0,4)+'</span><span class="num">PF '+pct(pf(r))+'</span></div><div class="n">'+esc(r.note)+'</div><div class="k num">'+t('evGen',fmt(r.kwh))+(l>0?t('evLoss',fmt(l),fmt(l*(r.rate||DEFAULT_RATE))):'')+'</div></div>';});
+    return '<div class="ev'+(pf(r)<0.5?' crit':'')+'"><div class="h"><span><b>'+pName(r.p)+'</b> · '+dLabel(r.d)+' '+r.d.slice(0,4)+'</span><span class="num">PF '+pct(pf(r))+'</span></div><div class="n">'+esc(r.note)+'</div><div class="k num">'+t('evGen',fmt(r.kwh))+(l>0?t('evLoss',fmt(l),fmt(l*rateOf(r))):'')+'</div></div>';});
   $('evSum').innerHTML='<span class="chip">'+t('evTotal',rs.length)+'</span>'+Object.keys(cnt).map(function(p){return '<span class="chip">'+pName(p)+' '+cnt[p]+'</span>';}).join('')+(lost?'<span class="chip">'+t('evLost',fmt(lost))+'</span>':'');
   $('evList').innerHTML=items.join('')||'<div class="empty">'+t('evNone')+'</div>';
   $('evScope').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===S.evScope);});
@@ -845,12 +850,13 @@ $('pGen').onclick=function(){var y=new Date().getFullYear()+1;if(!confirm(t('con
 function renderTable(){
   var p=PMAP[S.tblProj],m=S.tblMonth,n=daysIn(m),K=byKey(),rows=[],tk=0,tu=0,list=[];
   for(var d=1;d<=n;d++){var iso=m+'-'+('0'+d).slice(-2),r=K[p.id+'|'+iso];list.push(r);if(r){tk+=r.kwh;tu+=rev(r);}
-    rows.push('<tr class="'+(r&&r.note?'has-note':'')+'"><td class="c">'+usDate(iso)+'</td><td class="r num">'+(r&&r.kwh?fmt(r.kwh,2):'')+'</td><td class="r num">'+(r&&r.kwh?fmt(rev(r),2):'-')+'</td><td class="r num">'+(r?pct(pf(r)):'0.00%')+'</td><td class="r num">'+(r&&r.irr!=null?fmt(r.irr,2):'')+'</td><td class="note">'+esc(r?r.note:'')+'</td><td class="act staffonly"><button class="btn sm" type="button">'+(r?t('edit'):t('add'))+'</button></td></tr>');}
+    rows.push('<tr class="'+(r&&r.note?'has-note':'')+'"><td class="c">'+usDate(iso)+'</td><td class="r num">'+(r&&r.kwh?fmt(r.kwh,2):'')+'</td><td class="r num">'+(r&&r.kwh?revCell(r):'-')+'</td><td class="r num">'+(r?pct(pf(r)):'0.00%')+'</td><td class="r num">'+(r&&r.irr!=null?fmt(r.irr,2):'')+'</td><td class="note">'+esc(r?r.note:'')+'</td><td class="act staffonly"><button class="btn sm" type="button">'+(r?t('edit'):t('add'))+'</button></td></tr>');}
   $('genTable').innerHTML='<thead><tr><th>'+t('thDate')+'</th><th>'+t('thGen')+'</th><th>'+t('thRev')+'</th><th>Plant Factor</th><th>Irradiance (kWh/m2)</th><th>'+t('thNote')+'</th><th class="act staffonly"></th></tr></thead><tbody>'+rows.join('')+
     '</tbody><tfoot><tr><td class="c u">Sum</td><td class="r u num">'+fmt(tk,2)+'</td><td class="r u num">'+fmt(tu,2)+'</td><td class="r u num">'+pct(pfOf(list.filter(Boolean)))+'</td><td></td><td></td><td class="act staffonly"></td></tr></tfoot>';
   $('printTitle').textContent=(LANG==='lo'?p.lo+' ('+p.id+')':p.id+' Solar Farm')+' — '+mLabel(m);
   var nInv=0,nCap=0;if(SHARED.indexOf(p.id)>=0)list.forEach(function(r){if(r&&r.kwh>0){if(sharedMethod(r.d)==='inv')nInv++;else nCap++;}});
-  $('tblNote').innerHTML=SHARED.indexOf(p.id)>=0?esc(t('tblShared',pName(p.id),(p.mw/4.5*100).toFixed(2)+'%',p.mw,nInv,nCap)):'';
+  $('tblNote').innerHTML=(SHARED.indexOf(p.id)>=0?esc(t('tblShared',pName(p.id),(p.mw/4.5*100).toFixed(2)+'%',p.mw,nInv,nCap)):'')+
+    (list.some(function(r){return r&&isTrial(r.p,r.d);})?'<div style="margin-top:4px">⚠ '+esc(t('trialNote',pName(p.id),mLabel(m)))+'</div>':'');
   $('genTable').querySelectorAll('tbody tr').forEach(function(tr,i){tr.onclick=function(){if(S.staff)openEditor(S.tblProj,m+'-'+('0'+(i+1)).slice(-2));};});
 }
 
@@ -865,7 +871,7 @@ function renderManager(){
     .sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:(a.p<b.p?-1:1);});
   $('mCount').textContent=t('items',rs.length);
   $('mList').innerHTML='<thead><tr><th>'+t('thDate')+'</th><th>'+t('project')+'</th><th class="r">kWh</th><th class="r">'+t('rev$')+'</th><th class="r">PF</th><th class="r">Irradiance</th><th>'+t('thNote')+'</th><th class="r">'+t('rate')+'</th><th class="r">'+t('meterCol')+'</th><th></th></tr></thead><tbody>'+
-    (rs.map(function(r){return '<tr><td class="num">'+usDate(r.d)+'</td><td><span class="dot" style="background:'+PMAP[r.p].color+'"></span>'+pName(r.p)+'</td><td class="r num">'+fmt(r.kwh)+'</td><td class="r num">'+fmt(rev(r),2)+'</td><td class="r num">'+pct(pf(r))+'</td><td class="r num">'+(r.irr!=null?fmt(r.irr,2):'')+'</td><td style="color:var(--crit)">'+esc(r.note)+'</td><td class="r num">'+r.rate+'</td><td class="r num">'+(r.m?fmt(r.m):'')+'</td><td><button class="btn sm" type="button" data-p="'+r.p+'" data-d="'+r.d+'">'+t('edit')+'</button></td></tr>';}).join('')||'<tr><td colspan="10" class="empty">'+t('notFound')+'</td></tr>')+'</tbody>';
+    (rs.map(function(r){return '<tr><td class="num">'+usDate(r.d)+'</td><td><span class="dot" style="background:'+PMAP[r.p].color+'"></span>'+pName(r.p)+'</td><td class="r num">'+fmt(r.kwh)+'</td><td class="r num">'+revCell(r)+'</td><td class="r num">'+pct(pf(r))+'</td><td class="r num">'+(r.irr!=null?fmt(r.irr,2):'')+'</td><td style="color:var(--crit)">'+esc(r.note)+'</td><td class="r num">'+r.rate+'</td><td class="r num">'+(r.m?fmt(r.m):'')+'</td><td><button class="btn sm" type="button" data-p="'+r.p+'" data-d="'+r.d+'">'+t('edit')+'</button></td></tr>';}).join('')||'<tr><td colspan="10" class="empty">'+t('notFound')+'</td></tr>')+'</tbody>';
 }
 $('mList').addEventListener('click',function(e){var b=e.target.closest('button[data-d]');if(b)openEditor(b.dataset.p,b.dataset.d);});
 $('mProj').onchange=function(){M.proj=this.value;renderManager();};
@@ -914,8 +920,8 @@ function fillEditor(first){
 }
 function calc(){var k=+$('edKwh').value||0;
   if(isShared()){var sp=splitShared(k,{Thabok:$('onT').checked,Phonsavanh:$('onP').checked},{Thabok:+$('invT').value||0,Phonsavanh:+$('invP').value||0});
-    $('edCalc').innerHTML=t('splitCalc',fmt(sp.Thabok,2),k?(sp.Thabok/k*100).toFixed(2)+'%':'-',fmt(sp.Phonsavanh,2),k?(sp.Phonsavanh/k*100).toFixed(2)+'%':'-',fmt(k*(+$('edRate').value),2),sp._method==='inv'?t('methodInv'):t('methodCap'));return;}
-  var p=PMAP[$('edProj').value];$('edCalc').innerHTML=t('calc',fmt(k*(+$('edRate').value),2),pct(k/(p.pfBase*SUN_HOURS)));}
+    $('edCalc').innerHTML=t('splitCalc',fmt(sp.Thabok,2),k?(sp.Thabok/k*100).toFixed(2)+'%':'-',fmt(sp.Phonsavanh,2),k?(sp.Phonsavanh/k*100).toFixed(2)+'%':'-',fmt((isTrial('Phonsavanh',$('edDate').value)?sp.Thabok:k)*(+$('edRate').value),2)+(isTrial('Phonsavanh',$('edDate').value)?' ('+t('pPhon')+': '+t('trialShort')+')':''),sp._method==='inv'?t('methodInv'):t('methodCap'));return;}
+  var p=PMAP[$('edProj').value],tr=isTrial(p.id,$('edDate').value);$('edCalc').innerHTML=t('calc',tr?'0.00 ('+t('trialShort')+')':fmt(k*(+$('edRate').value),2),pct(k/(p.pfBase*SUN_HOURS)));}
 ['edKwh','edRate'].forEach(function(id){$(id).addEventListener('input',calc);});
 ['onT','onP'].forEach(function(id){$(id).addEventListener('change',calc);});
 ['invT','invP'].forEach(function(id){$(id).addEventListener('input',calc);});
