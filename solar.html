@@ -167,6 +167,13 @@ body.locked main,body.locked .top select,body.locked #btnAdd,body.locked #modeBa
 .gatebtns[hidden]{display:none}
 #gate .err:empty,#bioOffer .err:empty{display:none}
 #bioBox[hidden]{display:none}
+#mrCard[hidden],#mrAllocBox[hidden],#mrHeadNameBox[hidden],#mrDocBox[hidden]{display:none}
+.mrat{width:100%;border-collapse:collapse;font-size:12.5px}.mrat th{text-align:left;font-weight:600;color:var(--ink2);padding:3px 4px}.mrat td{padding:3px 4px;vertical-align:top}.mrat input{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit}.mrat input[readonly]{background:#f3f3f1}
+.mrbox{background:#fafaf8;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.mrprev img{max-width:100%;max-height:160px;border-radius:6px;margin-top:6px;display:block}
+.mrocr{font-size:12px;color:var(--brand);margin-top:4px}
+.mrph{display:flex;gap:10px;flex-wrap:wrap}.mrph .ph{width:180px;font-size:11px;color:var(--ink3);text-align:center}.mrph img{width:180px;height:135px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+#mrView table.list th{text-align:left;width:34%;background:#f6f6f3}
 .langseg{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:8px;overflow:hidden}
 .langseg button{border:0;border-radius:0;background:transparent;color:#fff;padding:6px 10px;cursor:pointer}
 .langseg button.on{background:#fff;color:var(--brand);font-weight:700}
@@ -297,6 +304,14 @@ table.plan input{width:90px;text-align:center;border:1px solid #cfcec8;border-ra
     </div>
   </div>
 
+  <div class="card noprint" id="mrCard" hidden>
+    <div class="cardhead" style="justify-content:space-between;align-items:center">
+      <div><h2 id="mrTitle"></h2><p class="hint" id="mrHint"></p></div>
+      <div style="display:flex;gap:8px;align-items:center"><select id="mrYear" class="btn"></select><button class="btn pri" id="mrNew" type="button"></button></div>
+    </div>
+    <div class="listwrap" style="max-height:none"><table class="list" id="mrTable"></table></div>
+  </div>
+
   <div class="card staffonly noprint" id="mgrCard">
     <h2 data-t="mgrTitle"></h2>
     <p class="hint" data-t="mgrHint"></p>
@@ -369,6 +384,47 @@ table.plan input{width:90px;text-align:center;border:1px solid #cfcec8;border-ra
     <div style="display:flex;gap:8px;justify-content:center"><button class="btn" id="bioLater" type="button" data-t="bioLater"></button><button class="btn pri" id="bioEnable" type="button" data-t="bioEnable"></button></div>
   </div>
 </div>
+
+<div class="overlay" id="mrEditor" hidden>
+  <form class="box" id="mrForm" style="max-width:620px;max-height:94vh;overflow:auto" autocomplete="off">
+    <h3 id="mrEdTitle"></h3>
+    <div class="f2">
+      <div class="f"><label for="mrMeter" data-mt="meter"></label><select id="mrMeter"></select></div>
+      <div class="f"><label for="mrMonth" data-mt="month"></label><input id="mrMonth" type="month"></div>
+    </div>
+    <div class="f2">
+      <div class="f"><label for="mrDate" data-mt="readDate"></label><input id="mrDate" type="date"></div>
+      <div class="f" id="mrDocBox"><label for="mrDoc" data-mt="docNo"></label><input id="mrDoc" type="text"></div>
+    </div>
+    <div class="f2">
+      <div class="mrbox"><div class="shh" data-mt="photoExp"></div><label class="btn" style="display:inline-block;cursor:pointer"><span data-mt="take"></span><input id="mrFile_exp" type="file" accept="image/*" capture="environment" hidden></label>
+        <button class="btn sm" type="button" id="mrOcrBtn_exp" data-mt="ocr"></button><div class="mrprev" id="mrPrev_exp"></div><div class="mrocr" id="mrOcr_exp"></div></div>
+      <div class="mrbox"><div class="shh" data-mt="photoImp"></div><label class="btn" style="display:inline-block;cursor:pointer"><span data-mt="take"></span><input id="mrFile_imp" type="file" accept="image/*" capture="environment" hidden></label>
+        <button class="btn sm" type="button" id="mrOcrBtn_imp" data-mt="ocr"></button><div class="mrprev" id="mrPrev_imp"></div><div class="mrocr" id="mrOcr_imp"></div></div>
+    </div>
+    <div class="mrbox" style="margin-top:10px"><div class="shh" data-mt="sec28"></div>
+      <div class="f2"><div class="f"><label for="mrEC" data-mt="curr"></label><input id="mrEC" type="number" step="any" inputmode="decimal"></div><div class="f"><label for="mrEP" data-mt="prev"></label><input id="mrEP" type="number" step="any" inputmode="decimal"></div></div>
+      <div class="calc" id="mrCalc28"></div></div>
+    <div class="mrbox" style="margin-top:10px"><div class="shh" data-mt="sec18"></div>
+      <div class="f2"><div class="f"><label for="mrIC" data-mt="curr"></label><input id="mrIC" type="number" step="any" inputmode="decimal"></div><div class="f"><label for="mrIP" data-mt="prev"></label><input id="mrIP" type="number" step="any" inputmode="decimal"></div></div>
+      <div class="calc" id="mrCalc18"></div></div>
+    <div class="edinfo" id="mrPrevInfo" style="margin-top:8px"></div>
+    <div class="tblnote" id="mrCheck"></div>
+    <div class="mrbox" id="mrAllocBox" hidden style="margin-top:10px"><div class="shh" id="mrAllocT"></div><div style="font-size:12px;color:var(--ink3);margin-bottom:6px" id="mrAllocDef"></div><div id="mrAlloc"></div></div>
+    <div class="f" style="margin-top:10px"><label for="mrNote" data-mt="note"></label><textarea id="mrNote" style="min-height:44px"></textarea></div>
+    <div class="err" id="mrErr"></div>
+    <div style="display:flex;gap:8px;justify-content:space-between"><button class="btn dang" id="mrDel" type="button" data-mt="del"></button>
+      <div style="display:flex;gap:8px"><button class="btn" id="mrCancel" type="button" data-mt="cancel"></button><button class="btn pri" type="submit" data-mt="save"></button></div></div>
+  </form>
+</div>
+<div class="overlay" id="mrView" hidden><div class="box" style="max-width:680px;max-height:94vh;overflow:auto"><div id="mrViewBody"></div><div id="mrViewAct" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px"></div></div></div>
+<div class="overlay" id="mrHead" hidden><div class="box" style="max-width:420px">
+  <h3 id="mrHeadT"></h3><p data-mt="headX"></p><div class="calc" id="mrHeadSum"></div>
+  <div class="f" id="mrHeadNameBox"><label for="mrHeadName" data-mt="headName"></label><input id="mrHeadName" type="text"></div>
+  <div class="f"><label for="mrHeadPw" data-mt="headPw"></label><input id="mrHeadPw" type="password" autocomplete="off"></div>
+  <div class="err" id="mrHeadErr"></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="mrHeadCancel" type="button" data-mt="cancel"></button><button class="btn pri" id="mrHeadGo" type="button" data-mt="approve"></button></div>
+</div></div>
 
 <div class="overlay" id="editor" hidden>
   <form class="box" id="edForm" autocomplete="off">
@@ -510,6 +566,7 @@ function applyStatic(){
   document.documentElement.lang=LANG;
   document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=t(el.dataset.t);});
   document.querySelectorAll('[data-tp]').forEach(function(el){el.placeholder=t(el.dataset.tp);});
+  if(typeof mt==='function')document.querySelectorAll('[data-mt]').forEach(function(el){el.textContent=mt(el.dataset.mt);});
   ['langSeg','gateLang'].forEach(function(id){$(id).querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===LANG);});});
   document.title=t('appTitle');
 }
@@ -530,11 +587,31 @@ function call(method,body){
 function lsGet(k){try{var s=localStorage.getItem(k);return s?JSON.parse(s):null;}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var mem=null;
-function local(){if(!mem){mem={records:lsGet('solarGen.v1')||JSON.parse($('seed').textContent),plans:lsGet('solarPlan.v1')||JSON.parse($('seedPlans').textContent)};autoPlanLocal();}return mem;}
+function local(){if(!mem){mem={records:lsGet('solarGen.v1')||JSON.parse($('seed').textContent),plans:lsGet('solarPlan.v1')||JSON.parse($('seedPlans').textContent),mrs:[],photos:{},
+  meters:[{id:'NAMPA',name:'ໂຮງງານຜະລິດໄຟຟ້າ ພະລັງງານແສງຕາເວັນ ນ້ຳປາ 3MW',projects:['Nampa'],meterNo:'250000001 (ສົມມຸດ)',site:'ບ້ານ ນ້ຳປາ, ເມືອງ ບໍລິຄັນ, ແຂວງ ບໍລິຄຳໄຊ',line:'ສາຍສົ່ງ 22kV Solar Farm 3MW ໄປຫາ Feeder ...... ຂອງສະຖານີໄຟຟ້າ ...... (ສົມມຸດ)',branch:'ລັດວິສາຫະກິດໄຟຟ້າລາວ ສາຂາໄຟຟ້າແຂວງ ບໍລິຄຳໄຊ',district:'ຫ້ອງການໄຟຟ້າ ເມືອງບໍລິຄັນ',city:'ນະຄອນຫຼວງວຽງຈັນ',mult:1,footer:''},
+          {id:'TBPS',name:'ໂຮງງານຜະລິດໄຟຟ້າ ພະລັງງານແສງຕາເວັນ ທ່າບົກ 2.5MW + ໂພນສະຫວັນ 2MW',projects:['Thabok','Phonsavanh'],meterNo:'251982625',site:'ສາຂາ ເມືອງ ທ່າພະບາດ, ແຂວງ ບໍລິຄຳໄຊ',line:'ສາຍສົ່ງ 22kV Solar Farm ໄປຫາ Feeder F4 ຂອງສະຖານີໄຟຟ້າ ທ່າບົກ',branch:'ລັດວິສາຫະກິດໄຟຟ້າລາວ ສາຂາໄຟຟ້າແຂວງ ບໍລິຄຳໄຊ',district:'ຫ້ອງການໄຟຟ້າ ເມືອງທ່າພະບາດ',city:'ນະຄອນຫຼວງວຽງຈັນ',mult:1,footer:''}]};autoPlanLocal();}return mem;}
 function persist(){lsSet('solarGen.v1',mem.records);lsSet('solarPlan.v1',mem.plans);}
 function autoPlanLocal(){var d=new Date();if(d.getMonth()===10){var Y=d.getFullYear()+1;if(!mem.plans.some(function(p){return p.y===Y;})){mem.plans=mem.plans.concat(computePlans(Y,mem.records,mem.plans));persist();}}}
 var API={
-  load:function(){ if(REMOTE) return call('GET').then(function(j){return {records:j.records,plans:j.plans||[]};}); var m=local();return Promise.resolve({records:m.records.slice(),plans:m.plans.slice()}); },
+  load:function(){ if(REMOTE) return call('GET').then(function(j){return {records:j.records,plans:j.plans||[],meters:j.meters||[],mrs:j.mrs||[]};}); var m=local();return Promise.resolve({records:m.records.slice(),plans:m.plans.slice(),meters:m.meters,mrs:JSON.parse(JSON.stringify(m.mrs))}); },
+  saveMR:function(pw,rec,photos){ if(REMOTE) return call('POST',{action:'saveMR',pw:pw,rec:rec,photos:photos}).then(function(j){return j.id;}); if(pw!==LOCAL_PW)return Promise.reject(t('wrongPw'));
+    var m=mem.meters.filter(function(x){return x.id===rec.meter;})[0],old=mem.mrs.filter(function(x){return x.id===rec.id;})[0];
+    if(mem.mrs.some(function(x){return x.meter===rec.meter&&x.month===rec.month&&x.id!==rec.id;}))return Promise.reject('ມີໃບບັນທຶກຂອງເດືອນນີ້ແລ້ວ');
+    var ek=Math.round((rec.expCurr-rec.expPrev)*m.mult*100)/100,ph=old?old.meterPhotos.slice():[];
+    photos.forEach(function(p){var id='p'+Math.random().toString(36).slice(2);mem.photos[id]=p.data;ph=ph.filter(function(x){return x.kind!==p.kind;});ph.push({id:id,kind:p.kind});});
+    var al=m.projects.length>1?rec.alloc:(function(){var o={};o[m.projects[0]]=ek;return o;})();
+    var o={id:old?old.id:'m'+Math.random().toString(36).slice(2,9),meter:rec.meter,month:rec.month,readDate:rec.readDate,docNo:rec.docNo,expCurr:rec.expCurr,expPrev:rec.expPrev,impCurr:rec.impCurr,impPrev:rec.impPrev,mult:m.mult,
+      expKwh:ek,impKwh:Math.round((rec.impCurr-rec.impPrev)*m.mult*100)/100,alloc:al,meterPhotos:ph,signedPhotos:[],status:'pending',createdBy:'O&M staff',createdAt:new Date().toISOString().slice(0,16).replace('T',' '),approvedBy:'',approvedAt:'',signedAt:'',note:rec.note};
+    mem.mrs=mem.mrs.filter(function(x){return x.id!==o.id;}).concat([o]);return Promise.resolve(o.id);},
+  approveMR:function(id,name,hp){ if(REMOTE) return call('POST',{action:'approveMR',id:id,name:name,headPw:hp}); if(hp!==LOCAL_HEAD_PW)return Promise.reject('HEAD_PW');
+    var r=mem.mrs.filter(function(x){return x.id===id;})[0];r.status='approved';r.approvedBy=name||'ຫົວໜ້າ O&M';r.approvedAt=new Date().toISOString().slice(0,16).replace('T',' ');return Promise.resolve(true);},
+  unapproveMR:function(id,hp){ if(REMOTE) return call('POST',{action:'unapproveMR',id:id,headPw:hp}); if(hp!==LOCAL_HEAD_PW)return Promise.reject('HEAD_PW');
+    var r=mem.mrs.filter(function(x){return x.id===id;})[0];r.status='pending';r.approvedBy='';r.approvedAt='';return Promise.resolve(true);},
+  signedMR:function(pw,id,photos,proj){ if(REMOTE) return call('POST',{action:'signedMR',pw:pw,id:id,photos:photos,proj:proj}); var r=mem.mrs.filter(function(x){return x.id===id;})[0],m=mem.meters.filter(function(x){return x.id===r.meter;})[0];
+    photos.forEach(function(p){var pid='p'+Math.random().toString(36).slice(2);mem.photos[pid]=p.data;r.signedPhotos.push({id:pid,kind:'signed:'+proj+':'+(r.signedPhotos.length+1)});});
+    if(m.projects.every(function(q){return r.signedPhotos.some(function(x){return x.kind.indexOf('signed:'+q+':')===0;});})){r.status='signed';r.signedAt=new Date().toISOString().slice(0,16).replace('T',' ');}return Promise.resolve(true);},
+  deleteMR:function(pw,id){ if(REMOTE) return call('POST',{action:'deleteMR',pw:pw,id:id}); mem.mrs=mem.mrs.filter(function(x){return x.id!==id;});return Promise.resolve(true);},
+  photo:function(id){ if(REMOTE) return fetch(API_URL+'?action=photo&id='+encodeURIComponent(id)+'&token='+encodeURIComponent(AUTH&&AUTH.token||'')).then(function(r){return r.json();}).then(function(j){if(!j.ok)throw j.error;return j.data;}); return Promise.resolve(mem.photos[id]);},
   login:function(o){
     if(REMOTE) return call('POST',Object.assign({action:'login'},o));
     var ok=o.role==='staff'?o.pw===LOCAL_PW:(!!o.email&&o.password===LOCAL_VIEWER_PW);
@@ -668,7 +745,7 @@ function projLegend(ps){return ps.map(function(p){return {name:LANG==='lo'?p.lo+
 function tipRow(color,label,val){return '<div class="row"><span><i style="background:'+color+'"></i>'+esc(label)+'</span><span class="num">'+val+'</span></div>';}
 
 /* ================= RENDER ================= */
-function render(){applyStatic();renderMode();renderFilters();renderKpis();renderPerf();renderDaily();renderRevenue();renderMonthly();renderProjects();renderEvents();renderPlan();renderTable();renderManager();}
+function render(){applyStatic();renderMode();renderFilters();renderKpis();renderPerf();renderDaily();renderRevenue();renderMonthly();renderProjects();renderEvents();renderPlan();renderTable();renderManager();renderMR();}
 function renderMode(){$('modeBadge').textContent=S.staff?t('staff'):t('viewer')+(AUTH&&AUTH.email&&AUTH.role==='viewer'?' · '+AUTH.email:'');$('modeBadge').className='badge'+(S.staff?' staff':'');}
 function renderFilters(){
   var ms=months();if(!S.month||ms.indexOf(S.month)<0)S.month=lastDataMonth()||ms[ms.length-1];
@@ -959,6 +1036,263 @@ $('edDel').onclick=function(){
   if(!edOrig||!confirm(t('confirmDel',pName(edOrig.p),usDate(edOrig.d))))return;busy(true);
   API.del(S.pw,edOrig.p,edOrig.d).then(function(){$('editor').hidden=true;toast(t('deleted'));return reload();}).catch(function(err){$('edErr').textContent=String(err);}).then(function(){busy(false);});};
 
+/* ================= MONTHLY METER READING CERTIFICATE (ໃບບັນທຶກການວັດແທກພະລັງງານໄຟຟ້າ) ================= */
+var LOCAL_HEAD_PW='omhead2026'; // preview mode only – with API_URL the head password is checked by Apps Script
+var MRT={
+lo:{title:'📄 ໃບບັນທຶກການວັດແທກພະລັງງານໄຟຟ້າ (ລາຍເດືອນ)',hint:'ພະນັກງານ O&M ຖ່າຍຮູບກົງເຕີມື້ສຸດທ້າຍຂອງເດືອນ → ຫົວໜ້າ O&M ຮັບຮອງ → ພິມ A4 ໄປເຊັນ ຟຟລ ເມືອງ ແລະ ແຂວງ → ຖ່າຍຮູບໃບທີ່ເຊັນແລ້ວເຂົ້າລະບົບ',
+ newBtn:'＋ ສ້າງໃບບັນທຶກ',year:'ປີ',month:'ເດືອນ',meter:'ກົງເຕີ',reading:'ເລກກົງເຕີ 2.8.0 (ຄັ້ງກ່ອນ → ຄັ້ງນີ້)',exp:'ສົ່ງໃຫ້ ຟຟລ (kWh)',imp:'ຮັບຈາກ ຟຟລ (kWh)',alloc:'ແບ່ງໃຫ້ໂຄງການ',
+ st1:'① ອອກໃບບັນທຶກ',st2:'② ເຊັນ ແລະ ຖ່າຍຮູບ',stPending:'ລໍຖ້າຫົວໜ້າ O&M ກວດ',stNone:'ຍັງບໍ່ອອກ',stDone:'ສຳເລັດ · ລໍຖ້ານຳສົ່ງບໍລິສັດ ເພື່ອຂໍຊຳລະຄ່າໄຟ',
+ view:'👁 ເບິ່ງ',edit:'✏️ ແກ້ໄຂ',create:'＋ ສ້າງ',approve:'✔ ຮັບຮອງ',unapprove:'↩ ຍົກເລີກການຮັບຮອງ',print:'🖨 ພິມ A4',upload:'📷 ອັບໂຫຼດໃບທີ່ເຊັນ',addMore:'📷 ເພີ່ມຮູບ',del:'ລຶບ',
+ edTitle:'ໃບບັນທຶກການວັດແທກ · {0} · {1}',readDate:'ວັນທີອ່ານກົງເຕີ (ເວລາ 24:00)',docNo:'ເລກທີເອກະສານ (ຖ້າມີ)',photoExp:'ຮູບກົງເຕີ 2.8.0 (ສົ່ງໄຟໃຫ້ ຟຟລ)',photoImp:'ຮູບກົງເຕີ 1.8.0 (ຮັບໄຟຈາກ ຟຟລ)',
+ take:'📷 ຖ່າຍ / ເລືອກຮູບ',ocr:'🔍 ອ່ານຕົວເລກຈາກຮູບ',ocrBusy:'ກຳລັງອ່ານ… (ຄັ້ງທຳອິດອາດໃຊ້ເວລາ 10–30 ວິ)',ocrFound:'ອ່ານໄດ້ {0} · ກະລຸນາກວດກັບຮູບກ່ອນບັນທຶກ',ocrFail:'ອ່ານບໍ່ໄດ້ · ກະລຸນາພິມຕົວເລກເອງ',
+ curr:'ເລກຄັ້ງນີ້',prev:'ເລກຄັ້ງກ່ອນ',diff:'ຜົນລົບ',mult:'ຕົວຄູນ',kwh:'kWh',prevFrom:'ຈາກໃບເດືອນ {0} (ລັອກໄວ້)',prevFirst:'ໃບທຳອິດຂອງກົງເຕີນີ້: ໃສ່ເລກຄັ້ງກ່ອນຈາກໃບເດືອນກ່ອນ',
+ sec28:'2.8.0 · ສົ່ງໄຟໃຫ້ ຟຟລ',sec18:'1.8.0 · ຮັບໄຟຈາກ ຟຟລ',check:'ທຽບກັບຂໍ້ມູນລາຍວັນໃນແອັບ: {0} kWh · ຕ່າງກັນ {1}',checkWarn:'⚠ ຕ່າງກັນຫຼາຍກວ່າ 5% – ກວດຕົວເລກອີກຄັ້ງ',
+ allocT:'ແບ່ງພະລັງງານໃຫ້ແຕ່ລະໂຄງການ – ອອກແຍກໃບລະໂຄງການ (ຜົນລວມຕ້ອງເທົ່າກັບກົງເຕີ)',allocAuto:'ຄິດໃຫ້ອັດຕະໂນມັດ = ສ່ວນທີ່ເຫຼືອ',allocDef:'ຄ່າເລີ່ມຕົ້ນ: ຕາມສັດສ່ວນຂໍ້ມູນລາຍວັນຂອງເດືອນ ({0})',allocCap:'ກຳລັງຕິດຕັ້ງ',allocDaily:'ຂໍ້ມູນລາຍວັນ',
+ note:'ໝາຍເຫດ',save:'ບັນທຶກ (ສົ່ງໃຫ້ຫົວໜ້າ O&M ກວດ)',cancel:'ຍົກເລີກ',close:'ປິດ',saved:'ບັນທຶກແລ້ວ · ລໍຖ້າຫົວໜ້າ O&M ຮັບຮອງ',
+ errNeg:'ເລກຄັ້ງນີ້ ຕ້ອງບໍ່ນ້ອຍກວ່າເລກຄັ້ງກ່ອນ',errReq:'ກະລຸນາໃສ່ເລກກົງເຕີ 2.8.0 ແລະ 1.8.0 ໃຫ້ຄົບ',errAlloc:'ຜົນລວມການແບ່ງ ({0}) ບໍ່ເທົ່າກັບ {1} kWh',errPhoto:'ກະລຸນາເພີ່ມຮູບກົງເຕີ 2.8.0',
+ headT:'ຫົວໜ້າ O&M ຮັບຮອງ',headX:'ກວດຕົວເລກກັບຮູບກົງເຕີແລ້ວ ຢືນຢັນວ່າຖືກຕ້ອງ. ຫຼັງຮັບຮອງ ຈະແກ້ໄຂບໍ່ໄດ້ ແລະ ພິມອອກໄດ້.',headName:'ຊື່ຫົວໜ້າ O&M',headPw:'ລະຫັດຫົວໜ້າ O&M',headBad:'ລະຫັດຫົວໜ້າ O&M ບໍ່ຖືກຕ້ອງ',
+ approved:'ຮັບຮອງແລ້ວ ✓ ພິມໄດ້',unapproved:'ຍົກເລີກການຮັບຮອງແລ້ວ',signedOk:'ບັນທຶກໃບທີ່ເຊັນແລ້ວ ✓',confirmDel:'ລຶບໃບບັນທຶກ {0} ເດືອນ {1} ?',
+ photos:'ຮູບກົງເຕີ',signed:'ໃບທີ່ເຊັນແລ້ວ',noPhoto:'ບໍ່ມີຮູບ',createdBy:'ສ້າງໂດຍ',approvedBy:'ຮັບຮອງໂດຍ',signedAt:'ອັບໂຫຼດໃບເຊັນ',loadingPh:'ກຳລັງໂຫຼດຮູບ…',
+ todo:'ຕ້ອງອອກໃບເດືອນ {0}',shared:'ກົງເຕີລວມ · ອອກແຍກໃບລະໂຄງການ',fromTot:'ຈາກກົງເຕີລວມ {0}',printP:'🖨 ພິມ {0}',uploadP:'📷 ໃບເຊັນ {0}',allocImpT:'1.8.0 ຮັບໄຟ (ລວມ {0} kWh)',allocExpT:'2.8.0 ສົ່ງໄຟ (ລວມ {0} kWh)',docP:'ເລກທີເອກະສານ',proj:'ໂຄງການ',signedP:'ໃບທີ່ເຊັນແລ້ວ · {0}',errAllocI:'ຜົນລວມການແບ່ງ 1.8.0 ({0}) ບໍ່ເທົ່າກັບ {1} kWh',status:'ສະຖານະ',empty:'ຍັງບໍ່ມີໃບບັນທຶກ',viewerNote:'ສະເພາະພະນັກງານ O&M ສ້າງ ແລະ ອັບໂຫຼດໄດ້'},
+en:{title:'📄 Monthly meter reading certificates',hint:'O&M staff photograph the meter on the last day of the month → O&M head approves → print A4 for EDL district & provincial signatures → upload the signed copy',
+ newBtn:'＋ New certificate',year:'Year',month:'Month',meter:'Meter',reading:'Meter 2.8.0 (previous → current)',exp:'Export to EDL (kWh)',imp:'Import from EDL (kWh)',alloc:'Allocation',
+ st1:'① Certificate issued',st2:'② Signed & uploaded',stPending:'Waiting for O&M head check',stNone:'Not issued',stDone:'Complete · ready to send to the company for the payment request',
+ view:'👁 View',edit:'✏️ Edit',create:'＋ Create',approve:'✔ Approve',unapprove:'↩ Withdraw approval',print:'🖨 Print A4',upload:'📷 Upload signed copy',addMore:'📷 Add photo',del:'Delete',
+ edTitle:'Meter reading · {0} · {1}',readDate:'Reading date (24:00)',docNo:'Document no. (optional)',photoExp:'Meter photo 2.8.0 (export to EDL)',photoImp:'Meter photo 1.8.0 (import from EDL)',
+ take:'📷 Take / choose photo',ocr:'🔍 Read number from photo',ocrBusy:'Reading… (first time may take 10–30 s)',ocrFound:'Read {0} · please check against the photo before saving',ocrFail:'Could not read · please type the number',
+ curr:'Current',prev:'Previous',diff:'Difference',mult:'Multiplier',kwh:'kWh',prevFrom:'From the {0} certificate (locked)',prevFirst:'First certificate for this meter: enter the previous reading from last month\'s certificate',
+ sec28:'2.8.0 · export to EDL',sec18:'1.8.0 · import from EDL',check:'Daily data in the app: {0} kWh · difference {1}',checkWarn:'⚠ More than 5% difference – please re-check the readings',
+ allocT:'Energy per project – one certificate each (totals must equal the meter)',allocAuto:'Calculated = remainder',allocDef:'Default: by the month\'s daily data ({0})',allocCap:'installed capacity',allocDaily:'daily data',
+ note:'Note',save:'Save (send to O&M head)',cancel:'Cancel',close:'Close',saved:'Saved · waiting for O&M head approval',
+ errNeg:'Current reading must not be lower than the previous one',errReq:'Please enter both 2.8.0 and 1.8.0 readings',errAlloc:'Allocation total ({0}) does not equal {1} kWh',errPhoto:'Please add the 2.8.0 meter photo',
+ headT:'O&M head approval',headX:'Check the readings against the meter photos and confirm. After approval the certificate is locked and can be printed.',headName:'O&M head name',headPw:'O&M head password',headBad:'Incorrect O&M head password',
+ approved:'Approved ✓ ready to print',unapproved:'Approval withdrawn',signedOk:'Signed copy saved ✓',confirmDel:'Delete the {0} certificate for {1}?',
+ photos:'Meter photos',signed:'Signed copy',noPhoto:'No photo',createdBy:'Created by',approvedBy:'Approved by',signedAt:'Signed copy uploaded',loadingPh:'Loading photo…',
+ todo:'{0} certificate due',shared:'Shared meter · one certificate per project',fromTot:'of meter total {0}',printP:'🖨 Print {0}',uploadP:'📷 Signed {0}',allocImpT:'1.8.0 import (total {0} kWh)',allocExpT:'2.8.0 export (total {0} kWh)',docP:'Document no.',proj:'Project',signedP:'Signed copy · {0}',errAllocI:'1.8.0 allocation total ({0}) does not equal {1} kWh',status:'Status',empty:'No certificates yet',viewerNote:'Only O&M staff can create and upload'}};
+function mt(k){var s=(MRT[LANG][k]!=null?MRT[LANG][k]:MRT.lo[k])||k,a=arguments;return s.replace(/\{(\d)\}/g,function(_,i){return a[+i+1];});}
+var MR={year:null,cur:null,ph:{exp:null,imp:null},pending:null};
+function mrMeter(id){return (S.meters||[]).filter(function(m){return m.id===id;})[0];}
+function mrPrev(meter,month){return (S.mrs||[]).filter(function(r){return r.meter===meter&&r.month<month;}).sort(function(a,b){return a.month<b.month?1:-1;})[0]||null;}
+function mrLastDay(month){return month+'-'+('0'+daysIn(month)).slice(-2);}
+function mrDefaultMonth(){var d=new Date(),t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2);if(d.getDate()===daysIn(t))return t;d.setDate(0);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2);}
+function mrMeterName(m){return m.projects.map(pName).join(' + ');}
+function mrDaily(m,month){var o={},tot=0;m.projects.forEach(function(p){o[p]=sum(S.recs.filter(function(r){return r.p===p&&ym(r.d)===month;}),'kwh');tot+=o[p];});o._tot=tot;return o;}
+function mrLaoDate(iso){if(!iso)return '';var a=iso.split('-');return a[2]+'/'+a[1]+'/'+a[0];}
+function mrProjSigned(r,p){var m=mrMeter(r.meter);if(m.projects.length<2||!p)return r.status==='signed'||(m.projects.length<2&&r.signedPhotos.length>0);
+  return r.signedPhotos.some(function(x){return x.kind.indexOf('signed:'+p+':')===0;});}
+function mrExpOf(r,p){var m=mrMeter(r.meter);return m.projects.length>1&&p?(+r.alloc[p]||0):r.expKwh;}
+function mrImpOf(r,p){var m=mrMeter(r.meter);return m.projects.length>1&&p?(+((r.alloc.imp||{})[p])||0):r.impKwh;}
+function mrDocOf(r,p){var m=mrMeter(r.meter);return m.projects.length>1&&p?((r.alloc.doc||{})[p]||''):r.docNo;}
+function mrStatusHTML(r,p){
+  var g='background:#e6f4ea;color:#1a7f37;border:1px solid #b7dfc3',x='background:#f3f3f1;color:#8a8984;border:1px solid #e3e2dd',o='background:#fff4e0;color:#b45309;border:1px solid #f3d9a8';
+  var chip=function(st,txt){return '<span style="display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;white-space:nowrap;margin:1px 2px;'+st+'">'+txt+'</span>';};
+  if(!r)return chip(x,mt('stNone'));
+  if(r.status==='pending')return chip(o,'⏳ '+mt('stPending'));
+  var sg=mrProjSigned(r,p);
+  return chip(g,'✓ '+mt('st1'))+chip(sg?g:x,(sg?'✓ ':'')+mt('st2'))+(sg?'<div style="font-size:11px;color:#1a7f37;margin-top:2px">'+mt('stDone')+'</div>':'');
+}
+function renderMR(){
+  if(!$('mrCard'))return;
+  var meters=S.meters||[];$('mrCard').hidden=!meters.length;if(!meters.length)return;
+  $('mrTitle').textContent=mt('title');$('mrHint').textContent=mt('hint');$('mrNew').textContent=mt('newBtn');
+  var years={};(S.mrs||[]).forEach(function(r){years[r.month.slice(0,4)]=1;});years[mrDefaultMonth().slice(0,4)]=1;
+  var ys=Object.keys(years).sort();if(!MR.year||ys.indexOf(MR.year)<0)MR.year=mrDefaultMonth().slice(0,4);
+  $('mrYear').innerHTML=ys.map(function(y){return '<option'+(y===MR.year?' selected':'')+'>'+y+'</option>';}).join('');
+  var dm=mrDefaultMonth(),rows=[];
+  meters.forEach(function(m){
+    var rs=(S.mrs||[]).filter(function(r){return r.meter===m.id&&r.month.slice(0,4)===MR.year;});
+    if(dm.slice(0,4)===MR.year&&!rs.some(function(r){return r.month===dm;}))rows.push({m:m,r:null,month:dm,p:null});
+    rs.forEach(function(r){(m.projects.length>1?m.projects:[null]).forEach(function(p){rows.push({m:m,r:r,month:r.month,p:p});});});
+  });
+  rows.sort(function(a,b){return a.month<b.month?1:a.month>b.month?-1:(a.m.id<b.m.id?-1:a.m.id>b.m.id?1:0);});
+  $('mrTable').innerHTML='<thead><tr><th>'+mt('month')+'</th><th>'+mt('proj')+' / '+mt('meter')+'</th><th class="r">'+mt('reading')+'</th><th class="r">'+mt('exp')+'</th><th class="r">'+mt('imp')+'</th><th>'+mt('status')+'</th><th></th></tr></thead><tbody>'+
+   (rows.map(function(x){var r=x.r,m=x.m,p=x.p,a='',dp=p?' data-p="'+p+'"':'';
+     if(!r){a=S.staff?'<button class="btn sm pri" data-act="create" data-m="'+m.id+'" data-mo="'+x.month+'">'+mt('create')+'</button>':'';
+       return '<tr style="background:#fffaf0"><td>'+mLabel(x.month)+'</td><td>'+esc(m.projects.map(pName).join(' / '))+(m.projects.length>1?'<div style="font-size:11px;color:var(--ink3)">'+mt('shared')+'</div>':'')+'</td><td colspan="3" style="color:var(--warn)">⚠ '+mt('todo',mLabel(x.month))+'</td><td>'+mrStatusHTML(null)+'</td><td>'+a+'</td></tr>';}
+     a+='<button class="btn sm" data-act="view" data-id="'+r.id+'">'+mt('view')+'</button> ';
+     if(S.staff&&r.status==='pending')a+='<button class="btn sm" data-act="edit" data-id="'+r.id+'">'+mt('edit')+'</button> <button class="btn sm pri" data-act="approve" data-id="'+r.id+'">'+mt('approve')+'</button> ';
+     if(r.status!=='pending')a+='<button class="btn sm" data-act="print" data-id="'+r.id+'"'+dp+'>'+mt('print')+'</button> ';
+     if(S.staff&&r.status!=='pending'&&!mrProjSigned(r,p))a+='<button class="btn sm pri" data-act="upload" data-id="'+r.id+'"'+dp+'>'+mt('upload')+'</button> ';
+     var sub=p?'<div style="font-size:11px;color:var(--ink3)">'+mt('fromTot',fmt(r.expKwh))+'</div>':'';
+     return '<tr><td>'+mLabel(r.month)+'</td><td><b>'+esc(p?pName(p):mrMeterName(m))+'</b>'+(m.meterNo?'<div style="font-size:11px;color:var(--ink3)">#'+esc(m.meterNo)+(p?' · '+mt('shared'):'')+'</div>':'')+'</td><td class="r num">'+fmt(r.expPrev)+' → '+fmt(r.expCurr)+'</td><td class="r num"><b>'+fmt(mrExpOf(r,p))+'</b>'+sub+'</td><td class="r num">'+fmt(mrImpOf(r,p))+'</td><td>'+mrStatusHTML(r,p)+'</td><td style="white-space:nowrap">'+a+'</td></tr>';
+   }).join('')||'<tr><td colspan="7" class="empty">'+mt('empty')+'</td></tr>')+'</tbody>';
+  $('mrNew').style.display=S.staff?'':'none';
+}
+$('mrYear').onchange=function(){MR.year=this.value;renderMR();};
+$('mrNew').onclick=function(){mrOpenEditor(null,(S.meters||[])[0].id,mrDefaultMonth());};
+$('mrTable').addEventListener('click',function(e){var b=e.target.closest('button[data-act]');if(!b)return;var act=b.dataset.act,r=(S.mrs||[]).filter(function(x){return x.id===b.dataset.id;})[0];
+  if(act==='create')mrOpenEditor(null,b.dataset.m,b.dataset.mo);else if(act==='edit')mrOpenEditor(r);else if(act==='view')mrView(r);
+  else if(act==='approve')mrHead(r,'approve');else if(act==='print')mrPrint(r,b.dataset.p);else if(act==='upload')mrUpload(r,b.dataset.p);});
+
+/* ---------- editor ---------- */
+function mrOpenEditor(r,meterId,month){
+  MR.cur=r;MR.ph={exp:null,imp:null};
+  $('mrMeter').innerHTML=(S.meters||[]).map(function(m){return '<option value="'+m.id+'">'+esc(mrMeterName(m))+(m.meterNo?' · #'+esc(m.meterNo):'')+'</option>';}).join('');
+  $('mrMeter').value=r?r.meter:meterId;$('mrMeter').disabled=!!r;
+  $('mrMonth').value=r?r.month:month;$('mrMonth').disabled=!!r;
+  $('mrDate').value=r?r.readDate:mrLastDay($('mrMonth').value);$('mrDoc').value=r?r.docNo:'';$('mrNote').value=r?r.note:'';
+  $('mrEC').value=r?r.expCurr:'';$('mrIC').value=r?r.impCurr:'';
+  ['exp','imp'].forEach(function(k){$('mrPrev_'+k).innerHTML='';$('mrOcr_'+k).textContent='';$('mrFile_'+k).value='';});
+  if(r){r.meterPhotos.forEach(function(p){mrLoadPhoto(p.id,function(src){if(p.kind==='exp'||p.kind==='imp')$('mrPrev_'+p.kind).innerHTML='<img src="'+src+'">';});});}
+  mrFillPrev();$('mrErr').textContent='';$('mrEditor').hidden=false;
+}
+function mrFillPrev(){
+  var meter=$('mrMeter').value,month=$('mrMonth').value,p=mrPrev(meter,month),m=mrMeter(meter);
+  if(!MR.cur||MR.cur.month!==month){$('mrDate').value=mrLastDay(month);}
+  if(p){$('mrEP').value=p.expCurr;$('mrIP').value=p.impCurr;$('mrEP').readOnly=$('mrIP').readOnly=true;$('mrPrevInfo').textContent=mt('prevFrom',mLabel(p.month));}
+  else{if(!MR.cur){$('mrEP').value='';$('mrIP').value='';}else{$('mrEP').value=MR.cur.expPrev;$('mrIP').value=MR.cur.impPrev;}$('mrEP').readOnly=$('mrIP').readOnly=false;$('mrPrevInfo').textContent=mt('prevFirst');}
+  $('mrEdTitle').textContent=mt('edTitle',mrMeterName(m),mLabel(month));
+  // allocation inputs
+  $('mrDocBox').hidden=m.projects.length>1;
+  if(m.projects.length>1){
+    $('mrAllocBox').hidden=false;var c=MR.cur||{alloc:{}},ci=c.alloc.imp||{},cd=c.alloc.doc||{},n=m.projects.length;
+    $('mrAlloc').innerHTML='<table class="mrat"><tr><th>'+mt('proj')+'</th><th id="mrAT_e"></th><th id="mrAT_i"></th><th>'+mt('docP')+'</th></tr>'+m.projects.map(function(p,i){var last=i===n-1,ro=last?' readonly title="'+mt('allocAuto')+'"':'';
+      return '<tr><td><b>'+esc(pName(p))+'</b>'+(last?'<div style="font-size:10.5px;color:var(--ink3)">'+mt('allocAuto')+'</div>':'')+'</td><td><input type="number" step="any" data-k="exp" data-p="'+p+'"'+ro+' value="'+(c.alloc[p]!=null?c.alloc[p]:'')+'"></td><td><input type="number" step="any" data-k="imp" data-p="'+p+'"'+ro+' value="'+(ci[p]!=null?ci[p]:'')+'"></td><td><input type="text" data-k="doc" data-p="'+p+'" value="'+esc(cd[p]||'')+'"></td></tr>';}).join('')+'</table>';
+    $('mrAlloc').querySelectorAll('input[data-k=exp]:not([readonly]),input[data-k=imp]:not([readonly])').forEach(function(inp){inp.addEventListener('input',function(){inp.dataset.touched='1';mrCalc();});});
+  }else{$('mrAllocBox').hidden=true;$('mrAlloc').innerHTML='';}
+  mrCalc();
+}
+function mrCalc(){
+  var m=mrMeter($('mrMeter').value),month=$('mrMonth').value,mult=m.mult||1;
+  var ed=(+$('mrEC').value||0)-(+$('mrEP').value||0),id=(+$('mrIC').value||0)-(+$('mrIP').value||0),ek=Math.round(ed*mult*100)/100,ik=Math.round(id*mult*100)/100;
+  $('mrCalc28').innerHTML=mt('diff')+' <b>'+fmt(ed,2)+'</b> × '+mt('mult')+' '+mult+' = <b>'+fmt(ek,2)+' kWh</b>';
+  $('mrCalc18').innerHTML=mt('diff')+' <b>'+fmt(id,2)+'</b> × '+mt('mult')+' '+mult+' = <b>'+fmt(ik,2)+' kWh</b>';
+  var d=mrDaily(m,month),diff=d._tot?(ek-d._tot)/d._tot:null;
+  $('mrCheck').innerHTML=$('mrEC').value===''?'':mt('check',fmt(d._tot),diff==null?'-':(diff>=0?'+':'')+(diff*100).toFixed(1)+'%')+(diff!=null&&Math.abs(diff)>0.05?'<div style="color:var(--warn)">'+mt('checkWarn')+'</div>':'');
+  if(m.projects.length>1){
+    var useDaily=d._tot>0,cap=0;m.projects.forEach(function(p){cap+=PMAP[p].mw;});
+    $('mrAllocT').textContent=mt('allocT');$('mrAllocDef').textContent=mt('allocDef',useDaily?mt('allocDaily'):mt('allocCap'));
+    $('mrAT_e').textContent=mt('allocExpT',fmt(ek,2));$('mrAT_i').textContent=mt('allocImpT',fmt(ik,2));
+    [['exp',ek,MR.cur&&MR.cur.alloc,MR.cur&&MR.cur.expKwh],['imp',ik,MR.cur&&MR.cur.alloc.imp,MR.cur&&MR.cur.impKwh]].forEach(function(z){
+      var ins=[].slice.call($('mrAlloc').querySelectorAll('input[data-k='+z[0]+']')),used=0;
+      ins.forEach(function(inp,i){if(i===ins.length-1)return;
+        if(!inp.dataset.touched&&!(z[2]&&z[2][inp.dataset.p]!=null&&z[3]===z[1])){var w=useDaily?d[inp.dataset.p]/d._tot:PMAP[inp.dataset.p].mw/cap;inp.value=Math.round(z[1]*w*100)/100;}
+        used+=+inp.value||0;});
+      ins[ins.length-1].value=Math.round((z[1]-used)*100)/100;});
+  }
+  return {ek:ek,ik:ik,ed:ed,id:id};
+}
+['mrEC','mrEP','mrIC','mrIP'].forEach(function(id){$(id).addEventListener('input',mrCalc);});
+$('mrMonth').addEventListener('change',mrFillPrev);$('mrMeter').addEventListener('change',mrFillPrev);
+$('mrCancel').onclick=function(){$('mrEditor').hidden=true;};
+/* photos: compress on the phone before upload */
+function mrCompress(file){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){
+  var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.82));};im.onerror=rej;im.src=fr.result;};fr.onerror=rej;fr.readAsDataURL(file);});}
+['exp','imp'].forEach(function(k){
+  $('mrFile_'+k).addEventListener('change',function(){var f=this.files[0];if(!f)return;mrCompress(f).then(function(d){MR.ph[k]=d;$('mrPrev_'+k).innerHTML='<img src="'+d+'">';$('mrOcr_'+k).textContent='';});});
+  $('mrOcrBtn_'+k).onclick=function(){var src=MR.ph[k]||($('mrPrev_'+k).querySelector('img')||{}).src;if(!src)return;$('mrOcr_'+k).textContent=mt('ocrBusy');
+    mrOCR(src).then(function(n){if(n==null){$('mrOcr_'+k).textContent=mt('ocrFail');return;}$(k==='exp'?'mrEC':'mrIC').value=n;mrCalc();$('mrOcr_'+k).textContent=mt('ocrFound',fmt(n));})
+      .catch(function(){$('mrOcr_'+k).textContent=mt('ocrFail');});};
+});
+/* OCR (beta): Tesseract.js loaded on demand from jsDelivr, digits only; staff must always confirm the number */
+var _tess=null;
+function mrOCR(src){
+  var load=_tess||(_tess=new Promise(function(res,rej){if(window.Tesseract)return res();var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=res;s.onerror=function(){_tess=null;rej('load');};document.head.appendChild(s);}));
+  return load.then(function(){return Tesseract.createWorker('eng');}).then(function(w){
+    return w.setParameters({tessedit_char_whitelist:'0123456789.,'}).then(function(){return w.recognize(src);}).then(function(r){w.terminate();
+      var nums=(r.data.text||'').replace(/[,\s](?=\d{3}\b)/g,'').match(/\d+(\.\d+)?/g)||[];
+      nums=nums.filter(function(x){return x.replace('.','').length>=3;}).sort(function(a,b){return b.length-a.length;});
+      return nums.length?Math.floor(parseFloat(nums[0])):null;});});
+}
+$('mrForm').onsubmit=function(e){e.preventDefault();
+  var m=mrMeter($('mrMeter').value),c=mrCalc();
+  if($('mrEC').value===''||$('mrEP').value===''||$('mrIC').value===''||$('mrIP').value===''){$('mrErr').textContent=mt('errReq');return;}
+  if(c.ed<0||c.id<0){$('mrErr').textContent=mt('errNeg');return;}
+  if(!MR.ph.exp&&!(MR.cur&&MR.cur.meterPhotos.some(function(p){return p.kind==='exp';}))){$('mrErr').textContent=mt('errPhoto');return;}
+  var alloc={};if(m.projects.length>1){var tot=0,toti=0;alloc.imp={};alloc.doc={};
+    $('mrAlloc').querySelectorAll('input').forEach(function(i){var p=i.dataset.p;if(i.dataset.k==='exp'){alloc[p]=+i.value||0;tot+=alloc[p];}else if(i.dataset.k==='imp'){alloc.imp[p]=+i.value||0;toti+=alloc.imp[p];}else alloc.doc[p]=i.value.trim();});
+    if(Math.abs(tot-c.ek)>0.011||m.projects.some(function(p){return alloc[p]<0;})){$('mrErr').textContent=mt('errAlloc',fmt(tot,2),fmt(c.ek,2));return;}
+    if(Math.abs(toti-c.ik)>0.011||m.projects.some(function(p){return alloc.imp[p]<0;})){$('mrErr').textContent=mt('errAllocI',fmt(toti,2),fmt(c.ik,2));return;}}
+  var rec={id:MR.cur?MR.cur.id:null,meter:m.id,month:$('mrMonth').value,readDate:$('mrDate').value,docNo:$('mrDoc').value.trim(),
+    expCurr:+$('mrEC').value,expPrev:+$('mrEP').value,impCurr:+$('mrIC').value,impPrev:+$('mrIP').value,alloc:alloc,note:$('mrNote').value.trim()};
+  var photos=['exp','imp'].filter(function(k){return MR.ph[k];}).map(function(k){return {kind:k,data:MR.ph[k]};});
+  $('mrForm').classList.add('loading');
+  API.saveMR(S.pw,rec,photos).then(function(){$('mrEditor').hidden=true;toast(mt('saved'));MR.year=rec.month.slice(0,4);return reload();})
+    .catch(function(err){$('mrErr').textContent=String(err);}).then(function(){$('mrForm').classList.remove('loading');});
+};
+$('mrDel').onclick=function(){var r=MR.cur;if(!r||!confirm(mt('confirmDel',mrMeterName(mrMeter(r.meter)),mLabel(r.month))))return;
+  API.deleteMR(S.pw,r.id).then(function(){$('mrEditor').hidden=true;return reload();}).catch(function(err){$('mrErr').textContent=String(err);});};
+
+/* ---------- head approval ---------- */
+function mrHead(r,mode){MR.pending={r:r,mode:mode};$('mrHeadT').textContent=mode==='approve'?mt('headT'):mt('unapprove');$('mrHeadErr').textContent='';$('mrHeadPw').value='';
+  $('mrHeadSum').innerHTML='<b>'+esc(mrMeterName(mrMeter(r.meter)))+' · '+mLabel(r.month)+'</b><br>2.8.0: '+fmt(r.expPrev)+' → '+fmt(r.expCurr)+' = <b>'+fmt(r.expKwh)+' kWh</b><br>1.8.0: '+fmt(r.impPrev)+' → '+fmt(r.impCurr)+' = '+fmt(r.impKwh)+' kWh'+(mrMeter(r.meter).projects.length>1?'<br>'+mrMeter(r.meter).projects.map(function(p){return esc(pName(p))+': '+fmt(mrExpOf(r,p),2)+' / '+fmt(mrImpOf(r,p),2)+' kWh';}).join('<br>'):'');
+  $('mrHeadNameBox').hidden=mode!=='approve';$('mrHead').hidden=false;}
+$('mrHeadCancel').onclick=function(){$('mrHead').hidden=true;};
+$('mrHeadGo').onclick=function(){var p=MR.pending,pw=$('mrHeadPw').value;$('mrHeadGo').disabled=true;
+  (p.mode==='approve'?API.approveMR(p.r.id,$('mrHeadName').value.trim(),pw):API.unapproveMR(p.r.id,pw))
+   .then(function(){$('mrHead').hidden=true;$('mrView').hidden=true;toast(p.mode==='approve'?mt('approved'):mt('unapproved'));return reload();})
+   .catch(function(e){$('mrHeadErr').textContent=String(e)==='HEAD_PW'?mt('headBad'):String(e);}).then(function(){$('mrHeadGo').disabled=false;});};
+
+/* ---------- signed copy upload ---------- */
+function mrUpload(r,p){var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;
+  inp.onchange=function(){var fs=[].slice.call(inp.files);if(!fs.length)return;toast(t('loading'));
+    Promise.all(fs.map(mrCompress)).then(function(ds){return API.signedMR(S.pw,r.id,ds.map(function(d){return {data:d};}),p||mrMeter(r.meter).projects[0]);})
+      .then(function(){toast(mt('signedOk'));$('mrView').hidden=true;return reload();}).catch(function(e){alert(String(e));});};
+  inp.click();}
+/* ---------- view ---------- */
+var _phCache={};
+function mrLoadPhoto(id,cb){if(_phCache[id])return cb(_phCache[id]);API.photo(id).then(function(d){_phCache[id]=d;cb(d);}).catch(function(){});}
+function mrView(r){var m=mrMeter(r.meter),sh=m.projects.length>1;
+  var al=sh?'<tr><th>'+mt('alloc')+'</th><td>'+m.projects.map(function(p){return esc(pName(p))+': 2.8.0 <b>'+fmt(mrExpOf(r,p),2)+'</b> · 1.8.0 '+fmt(mrImpOf(r,p),2)+' kWh'+(mrDocOf(r,p)?' · '+esc(mrDocOf(r,p)):'');}).join('<br>')+'</td></tr>':'';
+  $('mrViewBody').innerHTML='<h3>'+esc(mt('edTitle',mrMeterName(m),mLabel(r.month)))+'</h3><div style="margin:6px 0 10px">'+(sh?m.projects.map(function(p){return '<div><b>'+esc(pName(p))+'</b> '+mrStatusHTML(r,p)+'</div>';}).join(''):mrStatusHTML(r))+'</div>'+
+    '<table class="list" style="min-width:0"><tr><th>'+mt('readDate')+'</th><td>'+mrLaoDate(r.readDate)+(!sh&&r.docNo?' · '+esc(r.docNo):'')+'</td></tr>'+
+    '<tr><th>'+mt('sec28')+'</th><td>'+fmt(r.expPrev)+' → '+fmt(r.expCurr)+' × '+r.mult+' = <b>'+fmt(r.expKwh,2)+' kWh</b></td></tr>'+
+    '<tr><th>'+mt('sec18')+'</th><td>'+fmt(r.impPrev)+' → '+fmt(r.impCurr)+' × '+r.mult+' = <b>'+fmt(r.impKwh,2)+' kWh</b></td></tr>'+al+
+    (r.note?'<tr><th>'+mt('note')+'</th><td>'+esc(r.note)+'</td></tr>':'')+
+    '<tr><th>'+mt('approvedBy')+'</th><td>'+esc(r.approvedBy||'-')+(r.approvedAt?' · '+esc(r.approvedAt):'')+'</td></tr>'+
+    (r.signedAt?'<tr><th>'+mt('signedAt')+'</th><td>'+esc(r.signedAt)+'</td></tr>':'')+'</table>'+
+    '<h4 style="margin:12px 0 6px">'+mt('photos')+'</h4><div class="mrph" id="mrPhA">'+(r.meterPhotos.length?'':'<span class="empty">'+mt('noPhoto')+'</span>')+'</div>'+
+    (sh?m.projects:[null]).map(function(p,i){var l=r.signedPhotos.filter(function(x){return !p||x.kind.indexOf('signed:'+p+':')===0;});return l.length?'<h4 style="margin:12px 0 6px">'+(p?mt('signedP',pName(p)):mt('signed'))+'</h4><div class="mrph" id="mrPhS'+i+'"></div>':'';}).join('');
+  var put=function(box,list){list.forEach(function(p){var d=document.createElement('div');d.className='ph';d.textContent=mt('loadingPh');$(box).appendChild(d);
+    mrLoadPhoto(p.id,function(src){d.innerHTML='<a href="'+src+'" target="_blank" rel="noopener"><img src="'+src+'"></a><span>'+(p.kind==='exp'?'2.8.0':p.kind==='imp'?'1.8.0':'')+'</span>';});});};
+  put('mrPhA',r.meterPhotos);(sh?m.projects:[null]).forEach(function(p,i){if($('mrPhS'+i))put('mrPhS'+i,r.signedPhotos.filter(function(x){return !p||x.kind.indexOf('signed:'+p+':')===0;}));});
+  var a='',ps=sh?m.projects:[null];
+  if(r.status!=='pending')a+=ps.map(function(p){return '<button class="btn" data-v="print"'+(p?' data-p="'+p+'"':'')+'>'+(p?mt('printP',pName(p)):mt('print'))+'</button>';}).join('');
+  if(S.staff&&r.status==='pending')a+='<button class="btn" data-v="edit">'+mt('edit')+'</button><button class="btn pri" data-v="approve">'+mt('approve')+'</button>';
+  if(S.staff&&r.status==='approved'&&!r.signedPhotos.length)a+='<button class="btn" data-v="unapprove">'+mt('unapprove')+'</button>';
+  if(S.staff&&r.status!=='pending')a+=ps.map(function(p){var done=mrProjSigned(r,p);return '<button class="btn'+(done?'':' pri')+'" data-v="upload"'+(p?' data-p="'+p+'"':'')+'>'+(done?mt('addMore')+(p?' · '+esc(pName(p)):''):(p?mt('uploadP',pName(p)):mt('upload')))+'</button>';}).join('');
+  $('mrViewAct').innerHTML=a+'<button class="btn" data-v="close">'+mt('close')+'</button>';
+  $('mrViewAct').onclick=function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.v;
+    if(v==='close')$('mrView').hidden=true;else if(v==='print')mrPrint(r,b.dataset.p);else if(v==='edit'){$('mrView').hidden=true;mrOpenEditor(r);}
+    else if(v==='approve')mrHead(r,'approve');else if(v==='unapprove')mrHead(r,'unapprove');else if(v==='upload')mrUpload(r,b.dataset.p);};
+  $('mrView').hidden=false;}
+/* ---------- printable A4 certificate (same layout as the EDL meter-reading form) ---------- */
+function mrCertHTML(r,m,p){var logo=(document.querySelector('.brand img.vs')||{}).src||'',ld=mrLaoDate(r.readDate||mrLastDay(r.month));
+  var a=r.month.split('-'),mon=MON.lo[+a[1]],from='01/'+a[1]+'/'+a[0],to=mrLaoDate(mrLastDay(r.month)),sh=!!p&&m.projects.length>1;
+  var plant=sh?'ໂຮງງານຜະລິດໄຟຟ້າ ພະລັງງານແສງຕາເວັນ '+PMAP[p].lo+' '+PMAP[p].mw+'MW':m.name,doc=mrDocOf(r,p);
+  var others=sh?m.projects.filter(function(x){return x!==p;}).map(function(x){return PMAP[x].lo+' '+PMAP[x].mw+'MW';}).join(', '):'';
+  var c=sh?'s':'v';
+  var meterRow='<tr><td>Active Energy'+(sh?'<br><span style="font-size:8.5pt">(ກົງເຕີລວມ)</span>':'')+'</td><td class="'+c+'">'+fmt(r.expCurr)+'</td><td class="'+c+'">'+fmt(r.expPrev)+'</td><td class="'+c+'">'+fmt(r.expCurr-r.expPrev)+'</td><td>'+r.mult+'</td><td class="'+c+'">'+fmt(r.expKwh)+'</td>'+
+    '<td class="'+c+'">'+fmt(r.impCurr)+'</td><td class="'+c+'">'+fmt(r.impPrev)+'</td><td class="'+c+'">'+fmt(r.impCurr-r.impPrev)+'</td><td>'+r.mult+'</td><td class="'+c+'">'+fmt(r.impKwh)+'</td></tr>';
+  var projRow=sh?'<tr class="pr"><td>ພະລັງງານຂອງ<br>'+esc(PMAP[p].lo)+' '+PMAP[p].mw+'MW</td><td colspan="4">ສ່ວນແບ່ງ ສົ່ງໄຟໃຫ້ ຟຟລ (kWh)</td><td class="v">'+fmt(mrExpOf(r,p))+'</td><td colspan="4">ສ່ວນແບ່ງ ຮັບໄຟຈາກ ຟຟລ (kWh)</td><td class="v">'+fmt(mrImpOf(r,p))+'</td></tr>':'';
+  return '<div class="pg">'+
+  '<div class="nat">ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ<br>ສັນຕິພາບ ເອກະລາດ ປະຊາທິປະໄຕ ເອກະພາບ ວັດທະນະຖາວອນ</div>'+
+  '<div class="hd"><div class="l">ບໍລິສັດ ວີເອັສ ໂຊລ່າວັນ ຈຳກັດ<br>'+esc(plant)+'<br>'+esc(m.site)+'</div>'+
+  '<div class="ttl">'+(logo?'<img src="'+logo+'"><br>':'')+'ໃບບັນທຶກການວັດແທກ ພະລັງງານໄຟຟ້າ<br>ລະຫວ່າງ<br>ບໍລິສັດ ວີເອັສ ໂຊລ່າວັນ ຈຳກັດ ກັບ ລັດວິສາຫະກິດໄຟຟ້າລາວ ມະຫາຊົນ<br>ທີ່'+esc(plant)+' '+esc(m.site)+'<br>'+esc(m.line)+'<br>ປະຈຳເດືອນ '+mon+' ( '+from+' ຫາວັນທີ '+to+' )</div>'+
+  '<div class="r">ເລກທີ '+(doc?esc(doc):'................')+'<br>'+esc(m.city||'ນະຄອນຫຼວງວຽງຈັນ')+', ວັນທີ ................</div></div>'+
+  '<table class="t"><tr><th rowspan="3" style="width:13%">ອ່ານທີ່ '+esc(plant)+'<br>ເວລາ 24:00h ວັນທີ '+ld+'</th><th colspan="10">ໝໍ້ນັບໄຟ '+(m.meterNo?'ນ້ຳເບີ '+esc(m.meterNo):'')+(sh?' (ກົງເຕີລວມ ໃຊ້ຮ່ວມກັບ '+esc(others)+')':'')+'</th></tr>'+
+  '<tr><th colspan="5">ໂຮງງານຜະລິດໄຟຟ້າ ສົ່ງໄຟໃຫ້ ຟຟລ (2.8.0)</th><th colspan="5">ໂຮງງານຜະລິດໄຟຟ້າ ຮັບໄຟຈາກ ຟຟລ (1.8.0)</th></tr>'+
+  '<tr><th>1<br>ເລກຄັ້ງນີ້</th><th>2<br>ເລກຄັ້ງກ່ອນ</th><th>3=(1-2)<br>ຜົນລົບ</th><th>4<br>ຕົວຄູນ</th><th>5=3*4<br>kWh</th><th>6<br>ເລກຄັ້ງນີ້</th><th>7<br>ເລກຄັ້ງກ່ອນ</th><th>8=(6-7)<br>ຜົນລົບ</th><th>9<br>ຕົວຄູນ</th><th>10=8*9<br>kWh</th></tr>'+
+  meterRow+projRow+'</table>'+
+  (sh?'<div class="nt">ໝາຍເຫດ: ໝໍ້ນັບໄຟ ນ້ຳເບີ '+esc(m.meterNo)+' ໃຊ້ຮ່ວມກັນ. ພະລັງງານຂອງ '+esc(PMAP[p].lo)+' '+PMAP[p].mw+'MW ໃນເດືອນນີ້ = <b>'+fmt(mrExpOf(r,p))+' kWh</b> (ສົ່ງໃຫ້ ຟຟລ) ແລະ <b>'+fmt(mrImpOf(r,p))+' kWh</b> (ຮັບຈາກ ຟຟລ) ຕາມການແບ່ງ; ຜົນລວມທຸກໂຄງການເທົ່າກັບຕົວເລກກົງເຕີ.</div>':'')+
+  '<div class="sg"><div>'+esc(m.branch)+'</div><div>ບໍລິສັດ ລັດວິສາຫະກິດ ໄຟຟ້າລາວ<br>'+esc(m.district)+'</div><div>ບໍລິສັດ ວີເອັສ ໂຊລ່າວັນ ຈຳກັດ</div></div>'+
+  (m.footer?'<div class="ft">'+esc(m.footer)+'</div>':'')+'</div>';}
+/* p = one project's certificate; shared meter without p → each project on its own page */
+function mrPrint(r,p){var m=mrMeter(r.meter),ps=m.projects.length>1?(p?[p]:m.projects):[null];
+  var h='<!DOCTYPE html><html lang="lo"><head><meta charset="utf-8"><title>Meter reading '+esc(r.month)+' '+esc(p||m.id)+'</title>'+
+  '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet"><style>'+
+  '@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font-family:"Phetsarath OT","Noto Sans Lao","Saysettha OT",sans-serif;font-size:11.5pt;color:#000;margin:0}'+
+  '.hd{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:start;gap:8px}.hd .l{font-size:10.5pt;line-height:1.6}.hd .r{text-align:right;font-size:10.5pt;line-height:2}'+
+  '.nat{text-align:center;font-weight:700;line-height:1.5;margin-bottom:6px}.ttl{text-align:center;font-weight:700;line-height:1.55;margin:4px 0 10px}.ttl img{height:58px}'+
+  '.t{border-collapse:collapse;width:100%;font-size:10.5pt}.t th,.t td{border:1px solid #000;padding:4px 6px;text-align:center}.t td.v{font-size:12pt;font-weight:700}.t td.s{color:#333}.t tr.pr td{background:#f2f2f2;font-weight:600}'+
+  '.nt{font-size:9.5pt;margin-top:6px}.sg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:22px;text-align:center;font-weight:700;font-size:10.5pt}.sg div{min-height:95px}'+
+  '.pg{position:relative;min-height:182mm;page-break-after:always}.pg:last-child{page-break-after:auto}.ft{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:9pt;color:#333}.ap{font-size:8.5pt;color:#444;margin-top:6px}'+
+  '@media screen{body{padding:16px;background:#eee}.pg{background:#fff;max-width:1100px;margin:0 auto 16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.15);min-height:740px}.ft{bottom:12px}}'+
+  '@media print{body{font-size:10.5pt}.pg{height:184mm;min-height:0;overflow:hidden}.ttl{line-height:1.38;margin:2px 0 6px}.ttl img{height:42px}.nat{margin-bottom:2px}.hd .r{line-height:1.7}.t th,.t td{padding:3px 5px}.sg{margin-top:14px}.sg div{min-height:78px}}'+
+  '</style></head><body>'+ps.map(function(x){return mrCertHTML(r,m,x);}).join('')+'<script>window.onload=function(){setTimeout(function(){window.print();},600);};<\/script></body></html>';
+  var w=window.open('','_blank');if(!w){alert('Popup blocked');return;}w.document.open();w.document.write(h);w.document.close();}
+
 /* ================= MODE / LANG / FILTERS ================= */
 function setMode(staff,pw){S.staff=staff;S.pw=pw||'';S.pEditing=false;document.body.classList.toggle('is-staff',staff);document.body.classList.remove('locked');$('gate').hidden=true;ss('solarPw',staff?S.pw:'');render();}
 function loginErr(e){e=String(e);return e==='BAD_LOGIN'?t('badLogin'):e==='LOCKED'?t('locked'):e;}
@@ -1040,7 +1374,7 @@ var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeou
 /* ================= BOOT ================= */
 function reload(){$('loadBadge').style.display='';return API.load().then(function(d){$('loadBadge').style.display='none';
   S.recs=(d.records||[]).map(function(r){return {p:r.p,d:String(r.d).slice(0,10),kwh:+r.kwh||0,irr:(r.irr===''||r.irr==null)?null:+r.irr,note:r.note||'',rate:+r.rate||DEFAULT_RATE,m:+r.m||0,inv:+r.inv||0,dt:(r.dt===''||r.dt==null)?null:+r.dt};}).filter(function(r){return PMAP[r.p];});
-  S.plans=(d.plans||[]).map(function(p){return {y:+p.y,p:p.p,v:p.v.map(Number),s:p.s||[]};});render();});}
+  S.plans=(d.plans||[]).map(function(p){return {y:+p.y,p:p.p,v:p.v.map(Number),s:p.s||[]};});S.meters=d.meters||[];S.mrs=d.mrs||[];render();});}
 applyStatic();renderMode();
 if(!REMOTE)$('srcBadge').style.display='';
 AUTH=authLoad();var spw=ss('solarPw');
