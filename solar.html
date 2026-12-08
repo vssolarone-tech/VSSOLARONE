@@ -397,9 +397,9 @@ table.plan input{width:90px;text-align:center;border:1px solid #cfcec8;border-ra
       <div class="f" id="mrDocBox"><label for="mrDoc" data-mt="docNo"></label><input id="mrDoc" type="text"></div>
     </div>
     <div class="f2">
-      <div class="mrbox"><div class="shh" data-mt="photoExp"></div><label class="btn" style="display:inline-block;cursor:pointer"><span data-mt="take"></span><input id="mrFile_exp" type="file" accept="image/*" capture="environment" hidden></label>
+      <div class="mrbox"><div class="shh" data-mt="photoExp"></div><label class="btn" style="display:inline-block;cursor:pointer"><span data-mt="take"></span><input id="mrCam_exp" type="file" accept="image/*" capture="environment" hidden></label> <label class="btn" style="display:inline-block;cursor:pointer"><span data-mt="gallery"></span><input id="mrFile_exp" type="file" accept="image/*,.jpg,.jpeg,.png,.heic,.heif,.webp" hidden></label>
         <button class="btn sm" type="button" id="mrOcrBtn_exp" data-mt="ocr"></button><div class="mrprev" id="mrPrev_exp"></div><div class="mrocr" id="mrOcr_exp"></div></div>
-      <div class="mrbox"><div class="shh" data-mt="photoImp"></div><label class="btn" style="display:inline-block;cursor:pointer"><span data-mt="take"></span><input id="mrFile_imp" type="file" accept="image/*" capture="environment" hidden></label>
+      <div class="mrbox"><div class="shh" data-mt="photoImp"></div><label class="btn" style="display:inline-block;cursor:pointer"><span data-mt="take"></span><input id="mrCam_imp" type="file" accept="image/*" capture="environment" hidden></label> <label class="btn" style="display:inline-block;cursor:pointer"><span data-mt="gallery"></span><input id="mrFile_imp" type="file" accept="image/*,.jpg,.jpeg,.png,.heic,.heif,.webp" hidden></label>
         <button class="btn sm" type="button" id="mrOcrBtn_imp" data-mt="ocr"></button><div class="mrprev" id="mrPrev_imp"></div><div class="mrocr" id="mrOcr_imp"></div></div>
     </div>
     <div class="mrbox" style="margin-top:10px"><div class="shh" data-mt="sec28"></div>
@@ -588,7 +588,7 @@ function lsGet(k){try{var s=localStorage.getItem(k);return s?JSON.parse(s):null;
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var mem=null;
 function local(){if(!mem){mem={records:lsGet('solarGen.v1')||JSON.parse($('seed').textContent),plans:lsGet('solarPlan.v1')||JSON.parse($('seedPlans').textContent),mrs:[],photos:{},
-  meters:[{id:'NAMPA',name:'ໂຮງງານຜະລິດໄຟຟ້າ ພະລັງງານແສງຕາເວັນ ນ້ຳປາ 3MW',projects:['Nampa'],meterNo:'250000001 (ສົມມຸດ)',site:'ບ້ານ ນ້ຳປາ, ເມືອງ ບໍລິຄັນ, ແຂວງ ບໍລິຄຳໄຊ',line:'ສາຍສົ່ງ 22kV Solar Farm 3MW ໄປຫາ Feeder ...... ຂອງສະຖານີໄຟຟ້າ ...... (ສົມມຸດ)',branch:'ລັດວິສາຫະກິດໄຟຟ້າລາວ ສາຂາໄຟຟ້າແຂວງ ບໍລິຄຳໄຊ',district:'ຫ້ອງການໄຟຟ້າ ເມືອງບໍລິຄັນ',city:'ນະຄອນຫຼວງວຽງຈັນ',mult:1,footer:''},
+  meters:[{id:'NAMPA',name:'ໂຮງງານຜະລິດໄຟຟ້າ ພະລັງງານແສງຕາເວັນ ນ້ຳປາ 3MW',projects:['Nampa'],meterNo:'251982648',site:'ບ້ານ ນ້ຳປາ, ເມືອງ ບໍລິຄັນ, ແຂວງ ບໍລິຄຳໄຊ',line:'ສາຍສົ່ງ 22kV Solar Farm 3MW ໄປຫາ Feeder F2 ຂອງສະຖານີໄຟຟ້າ ປາກຊັນ',branch:'ລັດວິສາຫະກິດໄຟຟ້າລາວ ສາຂາໄຟຟ້າແຂວງ ບໍລິຄຳໄຊ',district:'ຫ້ອງການໄຟຟ້າ ເມືອງບໍລິຄັນ',city:'ນະຄອນຫຼວງວຽງຈັນ',mult:1,footer:''},
           {id:'TBPS',name:'ໂຮງງານຜະລິດໄຟຟ້າ ພະລັງງານແສງຕາເວັນ ທ່າບົກ 2.5MW + ໂພນສະຫວັນ 2MW',projects:['Thabok','Phonsavanh'],meterNo:'251982625',site:'ສາຂາ ເມືອງ ທ່າພະບາດ, ແຂວງ ບໍລິຄຳໄຊ',line:'ສາຍສົ່ງ 22kV Solar Farm ໄປຫາ Feeder F4 ຂອງສະຖານີໄຟຟ້າ ທ່າບົກ',branch:'ລັດວິສາຫະກິດໄຟຟ້າລາວ ສາຂາໄຟຟ້າແຂວງ ບໍລິຄຳໄຊ',district:'ຫ້ອງການໄຟຟ້າ ເມືອງທ່າພະບາດ',city:'ນະຄອນຫຼວງວຽງຈັນ',mult:1,footer:''}]};autoPlanLocal();}return mem;}
 function persist(){lsSet('solarGen.v1',mem.records);lsSet('solarPlan.v1',mem.plans);}
 function autoPlanLocal(){var d=new Date();if(d.getMonth()===10){var Y=d.getFullYear()+1;if(!mem.plans.some(function(p){return p.y===Y;})){mem.plans=mem.plans.concat(computePlans(Y,mem.records,mem.plans));persist();}}}
@@ -1044,7 +1044,7 @@ lo:{title:'📄 ໃບບັນທຶກການວັດແທກພະລັ�
  st1:'① ອອກໃບບັນທຶກ',st2:'② ເຊັນ ແລະ ຖ່າຍຮູບ',stPending:'ລໍຖ້າຫົວໜ້າ O&M ກວດ',stNone:'ຍັງບໍ່ອອກ',stDone:'ສຳເລັດ · ລໍຖ້ານຳສົ່ງບໍລິສັດ ເພື່ອຂໍຊຳລະຄ່າໄຟ',
  view:'👁 ເບິ່ງ',edit:'✏️ ແກ້ໄຂ',create:'＋ ສ້າງ',approve:'✔ ຮັບຮອງ',unapprove:'↩ ຍົກເລີກການຮັບຮອງ',print:'🖨 ພິມ A4',upload:'📷 ອັບໂຫຼດໃບທີ່ເຊັນ',addMore:'📷 ເພີ່ມຮູບ',del:'ລຶບ',
  edTitle:'ໃບບັນທຶກການວັດແທກ · {0} · {1}',readDate:'ວັນທີອ່ານກົງເຕີ (ເວລາ 24:00)',docNo:'ເລກທີເອກະສານ (ຖ້າມີ)',photoExp:'ຮູບກົງເຕີ 2.8.0 (ສົ່ງໄຟໃຫ້ ຟຟລ)',photoImp:'ຮູບກົງເຕີ 1.8.0 (ຮັບໄຟຈາກ ຟຟລ)',
- take:'📷 ຖ່າຍ / ເລືອກຮູບ',ocr:'🔍 ອ່ານຕົວເລກຈາກຮູບ',ocrBusy:'ກຳລັງອ່ານ… (ຄັ້ງທຳອິດອາດໃຊ້ເວລາ 10–30 ວິ)',ocrFound:'ອ່ານໄດ້ {0} · ກະລຸນາກວດກັບຮູບກ່ອນບັນທຶກ',ocrFail:'ອ່ານບໍ່ໄດ້ · ກະລຸນາພິມຕົວເລກເອງ',
+ take:'📷 ຖ່າຍຮູບ',gallery:'🖼 ເລືອກຮູບໃນເຄື່ອງ',phLoading:'ກຳລັງໂຫຼດຮູບ…',photoErr:'ເປີດຮູບນີ້ບໍ່ໄດ້ ({0}). ກະລຸນາເລືອກຮູບ JPG/PNG ຫຼື ຖ່າຍຮູບໃໝ່',ocr:'🔍 ອ່ານຕົວເລກຈາກຮູບ',ocrBusy:'ກຳລັງອ່ານ… (ຄັ້ງທຳອິດອາດໃຊ້ເວລາ 10–30 ວິ)',ocrFound:'ອ່ານໄດ້ {0} · ກະລຸນາກວດກັບຮູບກ່ອນບັນທຶກ',ocrFail:'ອ່ານບໍ່ໄດ້ · ກະລຸນາພິມຕົວເລກເອງ',
  curr:'ເລກຄັ້ງນີ້',prev:'ເລກຄັ້ງກ່ອນ',diff:'ຜົນລົບ',mult:'ຕົວຄູນ',kwh:'kWh',prevFrom:'ຈາກໃບເດືອນ {0} (ລັອກໄວ້)',prevFirst:'ໃບທຳອິດຂອງກົງເຕີນີ້: ໃສ່ເລກຄັ້ງກ່ອນຈາກໃບເດືອນກ່ອນ',
  sec28:'2.8.0 · ສົ່ງໄຟໃຫ້ ຟຟລ',sec18:'1.8.0 · ຮັບໄຟຈາກ ຟຟລ',check:'ທຽບກັບຂໍ້ມູນລາຍວັນໃນແອັບ: {0} kWh · ຕ່າງກັນ {1}',checkWarn:'⚠ ຕ່າງກັນຫຼາຍກວ່າ 5% – ກວດຕົວເລກອີກຄັ້ງ',
  allocT:'ແບ່ງພະລັງງານໃຫ້ແຕ່ລະໂຄງການ – ອອກແຍກໃບລະໂຄງການ (ຜົນລວມຕ້ອງເທົ່າກັບກົງເຕີ)',allocAuto:'ຄິດໃຫ້ອັດຕະໂນມັດ = ສ່ວນທີ່ເຫຼືອ',allocDef:'ຄ່າເລີ່ມຕົ້ນ: ຕາມສັດສ່ວນຂໍ້ມູນລາຍວັນຂອງເດືອນ ({0})',allocCap:'ກຳລັງຕິດຕັ້ງ',allocDaily:'ຂໍ້ມູນລາຍວັນ',
@@ -1059,7 +1059,7 @@ en:{title:'📄 Monthly meter reading certificates',hint:'O&M staff photograph t
  st1:'① Certificate issued',st2:'② Signed & uploaded',stPending:'Waiting for O&M head check',stNone:'Not issued',stDone:'Complete · ready to send to the company for the payment request',
  view:'👁 View',edit:'✏️ Edit',create:'＋ Create',approve:'✔ Approve',unapprove:'↩ Withdraw approval',print:'🖨 Print A4',upload:'📷 Upload signed copy',addMore:'📷 Add photo',del:'Delete',
  edTitle:'Meter reading · {0} · {1}',readDate:'Reading date (24:00)',docNo:'Document no. (optional)',photoExp:'Meter photo 2.8.0 (export to EDL)',photoImp:'Meter photo 1.8.0 (import from EDL)',
- take:'📷 Take / choose photo',ocr:'🔍 Read number from photo',ocrBusy:'Reading… (first time may take 10–30 s)',ocrFound:'Read {0} · please check against the photo before saving',ocrFail:'Could not read · please type the number',
+ take:'📷 Take photo',gallery:'🖼 Choose from gallery',phLoading:'Loading photo…',photoErr:'Cannot open this photo ({0}). Please choose a JPG/PNG or take a new photo',ocr:'🔍 Read number from photo',ocrBusy:'Reading… (first time may take 10–30 s)',ocrFound:'Read {0} · please check against the photo before saving',ocrFail:'Could not read · please type the number',
  curr:'Current',prev:'Previous',diff:'Difference',mult:'Multiplier',kwh:'kWh',prevFrom:'From the {0} certificate (locked)',prevFirst:'First certificate for this meter: enter the previous reading from last month\'s certificate',
  sec28:'2.8.0 · export to EDL',sec18:'1.8.0 · import from EDL',check:'Daily data in the app: {0} kWh · difference {1}',checkWarn:'⚠ More than 5% difference – please re-check the readings',
  allocT:'Energy per project – one certificate each (totals must equal the meter)',allocAuto:'Calculated = remainder',allocDef:'Default: by the month\'s daily data ({0})',allocCap:'installed capacity',allocDaily:'daily data',
@@ -1132,7 +1132,7 @@ function mrOpenEditor(r,meterId,month){
   $('mrMonth').value=r?r.month:month;$('mrMonth').disabled=!!r;
   $('mrDate').value=r?r.readDate:mrLastDay($('mrMonth').value);$('mrDoc').value=r?r.docNo:'';$('mrNote').value=r?r.note:'';
   $('mrEC').value=r?r.expCurr:'';$('mrIC').value=r?r.impCurr:'';
-  ['exp','imp'].forEach(function(k){$('mrPrev_'+k).innerHTML='';$('mrOcr_'+k).textContent='';$('mrFile_'+k).value='';});
+  ['exp','imp'].forEach(function(k){$('mrPrev_'+k).innerHTML='';$('mrOcr_'+k).textContent='';$('mrFile_'+k).value='';$('mrCam_'+k).value='';});
   if(r){r.meterPhotos.forEach(function(p){mrLoadPhoto(p.id,function(src){if(p.kind==='exp'||p.kind==='imp')$('mrPrev_'+p.kind).innerHTML='<img src="'+src+'">';});});}
   mrFillPrev();$('mrErr').textContent='';$('mrEditor').hidden=false;
 }
@@ -1176,11 +1176,20 @@ function mrCalc(){
 $('mrMonth').addEventListener('change',mrFillPrev);$('mrMeter').addEventListener('change',mrFillPrev);
 $('mrCancel').onclick=function(){$('mrEditor').hidden=true;};
 /* photos: compress on the phone before upload */
-function mrCompress(file){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){
-  var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
-  c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.82));};im.onerror=rej;im.src=fr.result;};fr.onerror=rej;fr.readAsDataURL(file);});}
+/* photos from the camera or the gallery: decode (createImageBitmap → <img> fallback), resize to ≤1600 px, JPEG */
+function mrCompress(file){var MAX=1600;
+  function draw(src,w,h){var k=Math.min(1,MAX/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+    var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);var d=c.toDataURL('image/jpeg',0.82);c.width=c.height=0;return d;}
+  function viaImg(){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){try{res(draw(im,im.naturalWidth,im.naturalHeight));}catch(e){rej(e);}URL.revokeObjectURL(u);};
+    im.onerror=function(){URL.revokeObjectURL(u);rej(new Error('decode'));};im.src=u;});}
+  if(window.createImageBitmap){try{return createImageBitmap(file,{imageOrientation:'from-image'}).then(function(b){var d=draw(b,b.width,b.height);if(b.close)b.close();return d;}).catch(viaImg);}catch(e){}}
+  return viaImg();}
+function mrPickPhoto(k,inp){var f=inp.files&&inp.files[0];if(!f)return;$('mrOcr_'+k).textContent=mt('phLoading');
+  mrCompress(f).then(function(d){MR.ph[k]=d;$('mrPrev_'+k).innerHTML='<img src="'+d+'">';$('mrOcr_'+k).textContent='';$('mrErr').textContent='';})
+    .catch(function(){$('mrOcr_'+k).textContent=mt('photoErr',(f.name||'')+(f.type?' · '+f.type:''));}).then(function(){inp.value='';});}
 ['exp','imp'].forEach(function(k){
-  $('mrFile_'+k).addEventListener('change',function(){var f=this.files[0];if(!f)return;mrCompress(f).then(function(d){MR.ph[k]=d;$('mrPrev_'+k).innerHTML='<img src="'+d+'">';$('mrOcr_'+k).textContent='';});});
+  ['mrFile_','mrCam_'].forEach(function(id){$(id+k).addEventListener('change',function(){mrPickPhoto(k,this);});});
   $('mrOcrBtn_'+k).onclick=function(){var src=MR.ph[k]||($('mrPrev_'+k).querySelector('img')||{}).src;if(!src)return;$('mrOcr_'+k).textContent=mt('ocrBusy');
     mrOCR(src).then(function(n){if(n==null){$('mrOcr_'+k).textContent=mt('ocrFail');return;}$(k==='exp'?'mrEC':'mrIC').value=n;mrCalc();$('mrOcr_'+k).textContent=mt('ocrFound',fmt(n));})
       .catch(function(){$('mrOcr_'+k).textContent=mt('ocrFail');});};
@@ -1227,7 +1236,7 @@ $('mrHeadGo').onclick=function(){var p=MR.pending,pw=$('mrHeadPw').value;$('mrHe
 /* ---------- signed copy upload ---------- */
 function mrUpload(r,p){var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;
   inp.onchange=function(){var fs=[].slice.call(inp.files);if(!fs.length)return;toast(t('loading'));
-    Promise.all(fs.map(mrCompress)).then(function(ds){return API.signedMR(S.pw,r.id,ds.map(function(d){return {data:d};}),p||mrMeter(r.meter).projects[0]);})
+    Promise.all(fs.map(function(f){return mrCompress(f).catch(function(){throw mt('photoErr',(f.name||'')+(f.type?' · '+f.type:''));});})).then(function(ds){return API.signedMR(S.pw,r.id,ds.map(function(d){return {data:d};}),p||mrMeter(r.meter).projects[0]);})
       .then(function(){toast(mt('signedOk'));$('mrView').hidden=true;return reload();}).catch(function(e){alert(String(e));});};
   inp.click();}
 /* ---------- view ---------- */
