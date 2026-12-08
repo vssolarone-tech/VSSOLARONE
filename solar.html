@@ -167,11 +167,19 @@ body.locked main,body.locked .top select,body.locked #btnAdd,body.locked #modeBa
 .gatebtns[hidden]{display:none}
 #gate .err:empty,#bioOffer .err:empty{display:none}
 #bioBox[hidden]{display:none}
-#mrCrop[hidden],#mrClr_exp[hidden],#mrClr_imp[hidden],#mrCard[hidden],#mrAllocBox[hidden],#mrHeadNameBox[hidden],#mrDocBox[hidden]{display:none}
+#lb[hidden],#lbPrev[hidden],#lbNext[hidden],#mrCrop[hidden],#mrClr_exp[hidden],#mrClr_imp[hidden],#mrCard[hidden],#mrAllocBox[hidden],#mrHeadNameBox[hidden],#mrDocBox[hidden]{display:none}
 .mrat{width:100%;border-collapse:collapse;font-size:12.5px}.mrat th{text-align:left;font-weight:600;color:var(--ink2);padding:3px 4px}.mrat td{padding:3px 4px;vertical-align:top}.mrat input{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit}.mrat input[readonly]{background:#f3f3f1}
 .mrbox{background:#fafaf8;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .mrprev img{max-width:100%;max-height:160px;border-radius:6px;margin-top:6px;display:block}
 .mrocr{font-size:12px;color:var(--brand);margin-top:4px}
+.zoomable{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.94);touch-action:none;user-select:none;-webkit-user-select:none}
+#lbStage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+#lbImg{max-width:100%;max-height:100%;transform-origin:center center;will-change:transform;-webkit-user-drag:none;pointer-events:none}
+#lb button{position:absolute;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;width:46px;height:46px;font-size:22px;line-height:46px;padding:0;cursor:pointer;z-index:2}
+#lbClose{top:max(12px,env(safe-area-inset-top));right:12px}#lbCount{position:absolute;top:max(24px,env(safe-area-inset-top));left:16px;color:#fff;font-size:14px;z-index:2}
+#lbPrev{left:10px;top:50%;margin-top:-23px;font-size:30px}#lbNext{right:10px;top:50%;margin-top:-23px;font-size:30px}
+#lbTools{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:14px;z-index:2}#lbTools button{position:static}
 .mrph{display:flex;gap:10px;flex-wrap:wrap}.mrph .ph{width:180px;font-size:11px;color:var(--ink3);text-align:center}.mrph img{width:180px;height:135px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
 #mrView table.list th{text-align:left;width:34%;background:#f6f6f3}
 .langseg{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:8px;overflow:hidden}
@@ -418,6 +426,10 @@ table.plan input{width:90px;text-align:center;border:1px solid #cfcec8;border-ra
   </form>
 </div>
 <div class="overlay" id="mrView" hidden><div class="box" style="max-width:680px;max-height:94vh;overflow:auto"><div id="mrViewBody"></div><div id="mrViewAct" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px"></div></div></div>
+<div id="lb" hidden><div id="lbStage"><img id="lbImg" alt="" draggable="false"></div>
+  <button type="button" id="lbClose" aria-label="close">✕</button><span id="lbCount"></span>
+  <button type="button" id="lbPrev" aria-label="previous">‹</button><button type="button" id="lbNext" aria-label="next">›</button>
+  <div id="lbTools"><button type="button" id="lbZoomOut" aria-label="zoom out">－</button><button type="button" id="lbZoomIn" aria-label="zoom in">＋</button></div></div>
 <div class="overlay" id="mrCrop" hidden><div class="box" style="max-width:820px;text-align:center">
   <h3 data-mt="cropT"></h3><p style="font-size:13px;color:var(--ink2);margin:4px 0 10px" data-mt="cropHint"></p>
   <canvas id="mrCropCv" style="max-width:100%;touch-action:none;cursor:crosshair;border-radius:6px;background:#111"></canvas>
@@ -1143,7 +1155,7 @@ function mrOpenEditor(r,meterId,month){
   $('mrDate').value=r?r.readDate:mrLastDay($('mrMonth').value);$('mrDoc').value=r?r.docNo:'';$('mrNote').value=r?r.note:'';
   $('mrEC').value=r?r.expCurr:'';$('mrIC').value=r?r.impCurr:'';
   ['exp','imp'].forEach(function(k){$('mrPrev_'+k).innerHTML='';$('mrOcr_'+k).textContent='';$('mrFile_'+k).value='';$('mrCam_'+k).value='';$('mrClr_'+k).hidden=true;MR.ocrSeq[k]=(MR.ocrSeq[k]||0)+1;MR.cleared[k]=false;});
-  if(r){r.meterPhotos.forEach(function(p){mrLoadPhoto(p.id,function(src){if((p.kind==='exp'||p.kind==='imp')&&!MR.ph[p.kind]&&!MR.cleared[p.kind]){$('mrPrev_'+p.kind).innerHTML='<img src="'+src+'">';$('mrClr_'+p.kind).hidden=false;}});});}
+  if(r){r.meterPhotos.forEach(function(p){mrLoadPhoto(p.id,function(src){if((p.kind==='exp'||p.kind==='imp')&&!MR.ph[p.kind]&&!MR.cleared[p.kind]){$('mrPrev_'+p.kind).innerHTML='<img class="zoomable" src="'+src+'">';$('mrClr_'+p.kind).hidden=false;}});});}
   $('mrDel').style.visibility=r?'visible':'hidden';$('mrDel').textContent='🗑 '+mt('delCert');
   mrFillPrev();$('mrErr').textContent='';$('mrEditor').hidden=false;
 }
@@ -1197,7 +1209,7 @@ function mrCompress(file){var MAX=1600;
   if(window.createImageBitmap){try{return createImageBitmap(file,{imageOrientation:'from-image'}).then(function(b){var d=draw(b,b.width,b.height);if(b.close)b.close();return d;}).catch(viaImg);}catch(e){}}
   return viaImg();}
 function mrPickPhoto(k,inp){var f=inp.files&&inp.files[0];if(!f)return;$('mrOcr_'+k).textContent=mt('phLoading');
-  mrCompress(f).then(function(d){MR.ph[k]=d;MR.cleared[k]=false;if(MR.box)MR.box[k]=null;MR.ocrSeq[k]=(MR.ocrSeq[k]||0)+1;$('mrPrev_'+k).innerHTML='<img src="'+d+'">';$('mrOcr_'+k).textContent='';$('mrErr').textContent='';$('mrClr_'+k).hidden=false;})
+  mrCompress(f).then(function(d){MR.ph[k]=d;MR.cleared[k]=false;if(MR.box)MR.box[k]=null;MR.ocrSeq[k]=(MR.ocrSeq[k]||0)+1;$('mrPrev_'+k).innerHTML='<img class="zoomable" src="'+d+'">';$('mrOcr_'+k).textContent='';$('mrErr').textContent='';$('mrClr_'+k).hidden=false;})
     .catch(function(){$('mrOcr_'+k).textContent=mt('photoErr',(f.name||'')+(f.type?' · '+f.type:''));}).then(function(){inp.value='';});}
 ['exp','imp'].forEach(function(k){
   ['mrFile_','mrCam_'].forEach(function(id){$(id+k).addEventListener('change',function(){mrPickPhoto(k,this);});});
@@ -1321,6 +1333,42 @@ function mrUpload(r,p){var inp=document.createElement('input');inp.type='file';i
     Promise.all(fs.map(function(f){return mrCompress(f).catch(function(){throw mt('photoErr',(f.name||'')+(f.type?' · '+f.type:''));});})).then(function(ds){return API.signedMR(S.pw,r.id,ds.map(function(d){return {data:d};}),p||mrMeter(r.meter).projects[0]);})
       .then(function(){toast(mt('signedOk'));$('mrView').hidden=true;return reload();}).catch(function(e){alert(String(e));});};
   inp.click();}
+/* ---------- full-screen photo viewer (stays inside the app: pinch / double-tap / wheel zoom, drag, swipe, Back closes) ---------- */
+var LB={list:[],i:0,z:1,x:0,y:0,pts:{},start:null,hist:false};
+function lbOpen(list,i){LB.list=list;LB.i=i;$('lb').hidden=false;document.body.style.overflow='hidden';lbShow();
+  if(!LB.hist){try{history.pushState({lb:1},'');LB.hist=true;}catch(e){}}}
+function lbClose(fromPop){if($('lb').hidden)return;$('lb').hidden=true;document.body.style.overflow='';if(LB.hist&&!fromPop){LB.hist=false;try{history.back();}catch(e){}}LB.hist=false;}
+function lbShow(){var im=$('lbImg');im.src=LB.list[LB.i];LB.z=1;LB.x=LB.y=0;lbApply();var n=LB.list.length;
+  $('lbCount').textContent=n>1?(LB.i+1)+' / '+n:'';$('lbPrev').hidden=$('lbNext').hidden=n<2;}
+function lbApply(){var im=$('lbImg'),st=$('lbStage'),W=st.clientWidth,H=st.clientHeight,iw=im.clientWidth*LB.z,ih=im.clientHeight*LB.z;
+  var mx=Math.max(0,(iw-W)/2),my=Math.max(0,(ih-H)/2);LB.x=Math.max(-mx,Math.min(mx,LB.x));LB.y=Math.max(-my,Math.min(my,LB.y));
+  im.style.transform='translate('+LB.x+'px,'+LB.y+'px) scale('+LB.z+')';}
+function lbZoomAt(z,cx,cy){var st=$('lbStage').getBoundingClientRect(),ox=cx-st.left-st.width/2,oy=cy-st.top-st.height/2;z=Math.max(1,Math.min(6,z));
+  LB.x=ox-(ox-LB.x)*z/LB.z;LB.y=oy-(oy-LB.y)*z/LB.z;LB.z=z;if(z===1){LB.x=LB.y=0;}lbApply();}
+function lbStep(d){if(LB.list.length<2)return;LB.i=(LB.i+d+LB.list.length)%LB.list.length;lbShow();}
+(function(){var st=$('lbStage'),lastTap=0,pinch=null,swipe=null;
+  st.addEventListener('pointerdown',function(e){st.setPointerCapture(e.pointerId);LB.pts[e.pointerId]={x:e.clientX,y:e.clientY};var ids=Object.keys(LB.pts);
+    if(ids.length===2){var a=LB.pts[ids[0]],b=LB.pts[ids[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:LB.z};swipe=null;}
+    else{swipe={x:e.clientX,y:e.clientY,ox:LB.x,oy:LB.y,t:Date.now()};}});
+  st.addEventListener('pointermove',function(e){if(!LB.pts[e.pointerId])return;LB.pts[e.pointerId]={x:e.clientX,y:e.clientY};var ids=Object.keys(LB.pts);
+    if(ids.length===2&&pinch){var a=LB.pts[ids[0]],b=LB.pts[ids[1]];lbZoomAt(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);}
+    else if(swipe&&LB.z>1){LB.x=swipe.ox+e.clientX-swipe.x;LB.y=swipe.oy+e.clientY-swipe.y;lbApply();}});
+  function up(e){var s=swipe;delete LB.pts[e.pointerId];if(Object.keys(LB.pts).length<2)pinch=null;if(!s||Object.keys(LB.pts).length)return;swipe=null;
+    var dx=e.clientX-s.x,dy=e.clientY-s.y,moved=Math.abs(dx)>10||Math.abs(dy)>10;
+    if(LB.z===1&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){lbStep(dx<0?1:-1);return;}
+    if(LB.z===1&&dy>90&&Math.abs(dy)>Math.abs(dx)){lbClose();return;}
+    if(!moved){var now=Date.now();if(now-lastTap<300){lbZoomAt(LB.z>1?1:2.5,e.clientX,e.clientY);lastTap=0;}else lastTap=now;}}
+  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',function(e){delete LB.pts[e.pointerId];pinch=null;swipe=null;});
+  st.addEventListener('wheel',function(e){e.preventDefault();lbZoomAt(LB.z*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY);},{passive:false});
+  $('lbClose').onclick=function(){lbClose();};$('lbPrev').onclick=function(){lbStep(-1);};$('lbNext').onclick=function(){lbStep(1);};
+  $('lbZoomIn').onclick=function(){var r=st.getBoundingClientRect();lbZoomAt(LB.z*1.5,r.left+r.width/2,r.top+r.height/2);};
+  $('lbZoomOut').onclick=function(){var r=st.getBoundingClientRect();lbZoomAt(LB.z/1.5,r.left+r.width/2,r.top+r.height/2);};
+  window.addEventListener('popstate',function(){if(!$('lb').hidden){LB.hist=false;lbClose(true);}});
+  document.addEventListener('keydown',function(e){if($('lb').hidden)return;if(e.key==='Escape')lbClose();else if(e.key==='ArrowRight')lbStep(1);else if(e.key==='ArrowLeft')lbStep(-1);});
+  window.addEventListener('resize',function(){if(!$('lb').hidden)lbApply();});
+  /* any photo marked .zoomable inside the certificate dialogs opens the viewer with its neighbours */
+  document.addEventListener('click',function(e){var im=e.target.closest&&e.target.closest('img.zoomable');if(!im)return;e.preventDefault();
+    var box=im.closest('#mrView,#mrForm')||document,all=[].slice.call(box.querySelectorAll('img.zoomable'));lbOpen(all.map(function(x){return x.src;}),Math.max(0,all.indexOf(im)));});})();
 /* ---------- view ---------- */
 var _phCache={};
 function mrLoadPhoto(id,cb){if(_phCache[id])return cb(_phCache[id]);API.photo(id).then(function(d){_phCache[id]=d;cb(d);}).catch(function(){});}
@@ -1336,7 +1384,7 @@ function mrView(r){var m=mrMeter(r.meter),sh=m.projects.length>1;
     '<h4 style="margin:12px 0 6px">'+mt('photos')+'</h4><div class="mrph" id="mrPhA">'+(r.meterPhotos.length?'':'<span class="empty">'+mt('noPhoto')+'</span>')+'</div>'+
     (sh?m.projects:[null]).map(function(p,i){var l=r.signedPhotos.filter(function(x){return !p||x.kind.indexOf('signed:'+p+':')===0;});return l.length?'<h4 style="margin:12px 0 6px">'+(p?mt('signedP',pName(p)):mt('signed'))+'</h4><div class="mrph" id="mrPhS'+i+'"></div>':'';}).join('');
   var put=function(box,list){list.forEach(function(p){var d=document.createElement('div');d.className='ph';d.textContent=mt('loadingPh');$(box).appendChild(d);
-    mrLoadPhoto(p.id,function(src){d.innerHTML='<a href="'+src+'" target="_blank" rel="noopener"><img src="'+src+'"></a><span>'+(p.kind==='exp'?'2.8.0':p.kind==='imp'?'1.8.0':'')+'</span>';});});};
+    mrLoadPhoto(p.id,function(src){d.innerHTML='<img class="zoomable" src="'+src+'" alt=""><span>'+(p.kind==='exp'?'2.8.0':p.kind==='imp'?'1.8.0':'')+'</span>';});});};
   put('mrPhA',r.meterPhotos);(sh?m.projects:[null]).forEach(function(p,i){if($('mrPhS'+i))put('mrPhS'+i,r.signedPhotos.filter(function(x){return !p||x.kind.indexOf('signed:'+p+':')===0;}));});
   var a='',ps=sh?m.projects:[null];
   if(r.status!=='pending')a+=ps.map(function(p){return '<button class="btn" data-v="print"'+(p?' data-p="'+p+'"':'')+'>'+(p?mt('printP',pName(p)):mt('print'))+'</button>';}).join('');
