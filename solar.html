@@ -615,7 +615,12 @@ var API={
   signedMR:function(pw,id,photos,proj){ if(REMOTE) return call('POST',{action:'signedMR',pw:pw,id:id,photos:photos,proj:proj}); var r=mem.mrs.filter(function(x){return x.id===id;})[0],m=mem.meters.filter(function(x){return x.id===r.meter;})[0];
     photos.forEach(function(p){var pid='p'+Math.random().toString(36).slice(2);mem.photos[pid]=p.data;r.signedPhotos.push({id:pid,kind:'signed:'+proj+':'+(r.signedPhotos.length+1)});});
     if(m.projects.every(function(q){return r.signedPhotos.some(function(x){return x.kind.indexOf('signed:'+q+':')===0;});})){r.status='signed';r.signedAt=new Date().toISOString().slice(0,16).replace('T',' ');}return Promise.resolve(true);},
-  deleteMR:function(pw,id){ if(REMOTE) return call('POST',{action:'deleteMR',pw:pw,id:id}); mem.mrs=mem.mrs.filter(function(x){return x.id!==id;});return Promise.resolve(true);},
+  deleteMR:function(pw,id){ if(REMOTE) return call('POST',{action:'deleteMR',pw:pw,id:id}); var r=mem.mrs.filter(function(x){return x.id===id;})[0];
+    if(r&&r.status!=='pending')return Promise.reject('ລຶບໄດ້ສະເພາະໃບທີ່ຍັງບໍ່ຮັບຮອງ');if(r&&mem.mrs.some(function(x){return x.meter===r.meter&&x.month>r.month;}))return Promise.reject(mt('delLater'));
+    mem.mrs=mem.mrs.filter(function(x){return x.id!==id;});return Promise.resolve(true);},
+  deleteMRHead:function(id,hp){ if(REMOTE) return call('POST',{action:'deleteMRHead',id:id,headPw:hp}); if(hp!==LOCAL_HEAD_PW)return Promise.reject('HEAD_PW');
+    var r=mem.mrs.filter(function(x){return x.id===id;})[0];if(r&&mem.mrs.some(function(x){return x.meter===r.meter&&x.month>r.month;}))return Promise.reject(mt('delLater'));
+    mem.mrs=mem.mrs.filter(function(x){return x.id!==id;});return Promise.resolve(true);},
   photo:function(id){ if(REMOTE) return fetch(API_URL+'?action=photo&id='+encodeURIComponent(id)+'&token='+encodeURIComponent(AUTH&&AUTH.token||'')).then(function(r){return r.json();}).then(function(j){if(!j.ok)throw j.error;return j.data;}); return Promise.resolve(mem.photos[id]);},
   login:function(o){
     if(REMOTE) return call('POST',Object.assign({action:'login'},o));
@@ -1049,7 +1054,7 @@ lo:{title:'📄 ໃບບັນທຶກການວັດແທກພະລັ�
  st1:'① ອອກໃບບັນທຶກ',st2:'② ເຊັນ ແລະ ຖ່າຍຮູບ',stPending:'ລໍຖ້າຫົວໜ້າ O&M ກວດ',stNone:'ຍັງບໍ່ອອກ',stDone:'ສຳເລັດ · ລໍຖ້ານຳສົ່ງບໍລິສັດ ເພື່ອຂໍຊຳລະຄ່າໄຟ',
  view:'👁 ເບິ່ງ',edit:'✏️ ແກ້ໄຂ',create:'＋ ສ້າງ',approve:'✔ ຮັບຮອງ',unapprove:'↩ ຍົກເລີກການຮັບຮອງ',print:'🖨 ພິມ A4',upload:'📷 ອັບໂຫຼດໃບທີ່ເຊັນ',addMore:'📷 ເພີ່ມຮູບ',del:'ລຶບ',
  edTitle:'ໃບບັນທຶກການວັດແທກ · {0} · {1}',readDate:'ວັນທີອ່ານກົງເຕີ (ເວລາ 24:00)',docNo:'ເລກທີເອກະສານ (ຖ້າມີ)',photoExp:'ຮູບກົງເຕີ 2.8.0 (ສົ່ງໄຟໃຫ້ ຟຟລ)',photoImp:'ຮູບກົງເຕີ 1.8.0 (ຮັບໄຟຈາກ ຟຟລ)',
- take:'📷 ຖ່າຍຮູບ',gallery:'🖼 ເລືອກຮູບໃນເຄື່ອງ',clearPh:'🗑 ລ້າງຮູບ ແລະ ຕົວເລກ',cropT:'ເລືອກບ່ອນຕົວເລກ',cropHint:'ໃຊ້ນິ້ວລາກກອບໃຫ້ກວມສະເພາະແຖວຕົວເລກ (ເຊັ່ນ 8423kWh) ບໍ່ໃຫ້ກວມ S/N ຫຼື ໂຕໜັງສືອື່ນ. ຮູບທີ່ອ່ານງ່າຍ: ຖ່າຍຊື່ໆ ໜ້າຈໍ, ໃກ້ໆ, ບໍ່ມີແສງສະທ້ອນ',cropGo:'🔍 ອ່ານຕົວເລກໃນກອບ',ocrAlt:'ອາດເປັນ {0}',ocrLow:'ນ້ອຍກວ່າເລກຄັ້ງກ່ອນ ({0}) – ອ່ານຜິດ',cleared:'ລ້າງແລ້ວ · ເລືອກ ຫຼື ຖ່າຍຮູບໃໝ່ ແລ້ວກົດອ່ານຕົວເລກອີກຄັ້ງ',phLoading:'ກຳລັງໂຫຼດຮູບ…',photoErr:'ເປີດຮູບນີ້ບໍ່ໄດ້ ({0}). ກະລຸນາເລືອກຮູບ JPG/PNG ຫຼື ຖ່າຍຮູບໃໝ່',ocr:'🔍 ອ່ານຕົວເລກຈາກຮູບ',ocrBusy:'ກຳລັງອ່ານ… (ຄັ້ງທຳອິດອາດໃຊ້ເວລາ 10–30 ວິ)',ocrFound:'ອ່ານໄດ້ {0} · ກະລຸນາກວດກັບຮູບກ່ອນບັນທຶກ',ocrFail:'ອ່ານບໍ່ໄດ້ · ລອງລາກກອບໃໝ່ໃຫ້ກວມແຖວຕົວເລກແຖວດຽວ ຫຼື ພິມຕົວເລກເອງ',
+ take:'📷 ຖ່າຍຮູບ',gallery:'🖼 ເລືອກຮູບໃນເຄື່ອງ',clearPh:'🗑 ລ້າງຮູບ ແລະ ຕົວເລກ',cropT:'ເລືອກບ່ອນຕົວເລກ',delCert:'ລຶບໃບບັນທຶກ',deleted:'ລຶບໃບບັນທຶກແລ້ວ',delT:'ລຶບໃບບັນທຶກທີ່ຮັບຮອງແລ້ວ',delX:'ໃບນີ້ຮັບຮອງ ຫຼື ເຊັນແລ້ວ. ການລຶບຕ້ອງໃຊ້ລະຫັດຫົວໜ້າ O&M. ຮູບກົງເຕີ ແລະ ຮູບໃບທີ່ເຊັນ ຈະຖືກຍ້າຍໄປຖັງຂີ້ເຫຍື້ອໃນ Drive (ກູ້ຄືນໄດ້ 30 ວັນ). ຈາກນັ້ນສ້າງໃບໃໝ່ໃຫ້ຖືກຕ້ອງ.',delLater:'ລຶບບໍ່ໄດ້: ມີໃບຂອງເດືອນຫຼັງທີ່ໃຊ້ເລກຂອງໃບນີ້ເປັນເລກຄັ້ງກ່ອນ · ກະລຸນາລຶບໃບເດືອນຫຼັງກ່ອນ',cropHint:'ໃຊ້ນິ້ວລາກກອບໃຫ້ກວມສະເພາະແຖວຕົວເລກ (ເຊັ່ນ 8423kWh) ບໍ່ໃຫ້ກວມ S/N ຫຼື ໂຕໜັງສືອື່ນ. ຮູບທີ່ອ່ານງ່າຍ: ຖ່າຍຊື່ໆ ໜ້າຈໍ, ໃກ້ໆ, ບໍ່ມີແສງສະທ້ອນ',cropGo:'🔍 ອ່ານຕົວເລກໃນກອບ',ocrAlt:'ອາດເປັນ {0}',ocrLow:'ນ້ອຍກວ່າເລກຄັ້ງກ່ອນ ({0}) – ອ່ານຜິດ',cleared:'ລ້າງແລ້ວ · ເລືອກ ຫຼື ຖ່າຍຮູບໃໝ່ ແລ້ວກົດອ່ານຕົວເລກອີກຄັ້ງ',phLoading:'ກຳລັງໂຫຼດຮູບ…',photoErr:'ເປີດຮູບນີ້ບໍ່ໄດ້ ({0}). ກະລຸນາເລືອກຮູບ JPG/PNG ຫຼື ຖ່າຍຮູບໃໝ່',ocr:'🔍 ອ່ານຕົວເລກຈາກຮູບ',ocrBusy:'ກຳລັງອ່ານ… (ຄັ້ງທຳອິດອາດໃຊ້ເວລາ 10–30 ວິ)',ocrFound:'ອ່ານໄດ້ {0} · ກະລຸນາກວດກັບຮູບກ່ອນບັນທຶກ',ocrFail:'ອ່ານບໍ່ໄດ້ · ລອງລາກກອບໃໝ່ໃຫ້ກວມແຖວຕົວເລກແຖວດຽວ ຫຼື ພິມຕົວເລກເອງ',
  curr:'ເລກຄັ້ງນີ້',prev:'ເລກຄັ້ງກ່ອນ',diff:'ຜົນລົບ',mult:'ຕົວຄູນ',kwh:'kWh',prevFrom:'ຈາກໃບເດືອນ {0} (ລັອກໄວ້)',prevFirst:'ໃບທຳອິດຂອງກົງເຕີນີ້: ໃສ່ເລກຄັ້ງກ່ອນຈາກໃບເດືອນກ່ອນ',
  sec28:'2.8.0 · ສົ່ງໄຟໃຫ້ ຟຟລ',sec18:'1.8.0 · ຮັບໄຟຈາກ ຟຟລ',check:'ທຽບກັບຂໍ້ມູນລາຍວັນໃນແອັບ: {0} kWh · ຕ່າງກັນ {1}',checkWarn:'⚠ ຕ່າງກັນຫຼາຍກວ່າ 5% – ກວດຕົວເລກອີກຄັ້ງ',
  allocT:'ແບ່ງພະລັງງານໃຫ້ແຕ່ລະໂຄງການ – ອອກແຍກໃບລະໂຄງການ (ຜົນລວມຕ້ອງເທົ່າກັບກົງເຕີ)',allocAuto:'ຄິດໃຫ້ອັດຕະໂນມັດ = ສ່ວນທີ່ເຫຼືອ',allocDef:'ຄ່າເລີ່ມຕົ້ນ: ຕາມສັດສ່ວນຂໍ້ມູນລາຍວັນຂອງເດືອນ ({0})',allocCap:'ກຳລັງຕິດຕັ້ງ',allocDaily:'ຂໍ້ມູນລາຍວັນ',
@@ -1064,7 +1069,7 @@ en:{title:'📄 Monthly meter reading certificates',hint:'O&M staff photograph t
  st1:'① Certificate issued',st2:'② Signed & uploaded',stPending:'Waiting for O&M head check',stNone:'Not issued',stDone:'Complete · ready to send to the company for the payment request',
  view:'👁 View',edit:'✏️ Edit',create:'＋ Create',approve:'✔ Approve',unapprove:'↩ Withdraw approval',print:'🖨 Print A4',upload:'📷 Upload signed copy',addMore:'📷 Add photo',del:'Delete',
  edTitle:'Meter reading · {0} · {1}',readDate:'Reading date (24:00)',docNo:'Document no. (optional)',photoExp:'Meter photo 2.8.0 (export to EDL)',photoImp:'Meter photo 1.8.0 (import from EDL)',
- take:'📷 Take photo',gallery:'🖼 Choose from gallery',clearPh:'🗑 Clear photo & number',cropT:'Select the reading',cropHint:'Drag a box around the reading line only (e.g. 8423kWh) – not the S/N or other text. Best photos: straight on, close, no reflection',cropGo:'🔍 Read the boxed number',ocrAlt:'could be {0}',ocrLow:'lower than the previous reading ({0}) – misread',cleared:'Cleared · choose or take a new photo, then read the number again',phLoading:'Loading photo…',photoErr:'Cannot open this photo ({0}). Please choose a JPG/PNG or take a new photo',ocr:'🔍 Read number from photo',ocrBusy:'Reading… (first time may take 10–30 s)',ocrFound:'Read {0} · please check against the photo before saving',ocrFail:'Could not read · box only the number line and try again, or type the number',
+ take:'📷 Take photo',gallery:'🖼 Choose from gallery',clearPh:'🗑 Clear photo & number',cropT:'Select the reading',delCert:'Delete certificate',deleted:'Certificate deleted',delT:'Delete an approved certificate',delX:'This certificate is approved or signed. Deleting needs the O&M head password. Its meter and signed photos move to the Drive trash (recoverable for 30 days). Then create a corrected certificate.',delLater:'Cannot delete: a later month uses this reading as its previous reading · delete the later certificate first',cropHint:'Drag a box around the reading line only (e.g. 8423kWh) – not the S/N or other text. Best photos: straight on, close, no reflection',cropGo:'🔍 Read the boxed number',ocrAlt:'could be {0}',ocrLow:'lower than the previous reading ({0}) – misread',cleared:'Cleared · choose or take a new photo, then read the number again',phLoading:'Loading photo…',photoErr:'Cannot open this photo ({0}). Please choose a JPG/PNG or take a new photo',ocr:'🔍 Read number from photo',ocrBusy:'Reading… (first time may take 10–30 s)',ocrFound:'Read {0} · please check against the photo before saving',ocrFail:'Could not read · box only the number line and try again, or type the number',
  curr:'Current',prev:'Previous',diff:'Difference',mult:'Multiplier',kwh:'kWh',prevFrom:'From the {0} certificate (locked)',prevFirst:'First certificate for this meter: enter the previous reading from last month\'s certificate',
  sec28:'2.8.0 · export to EDL',sec18:'1.8.0 · import from EDL',check:'Daily data in the app: {0} kWh · difference {1}',checkWarn:'⚠ More than 5% difference – please re-check the readings',
  allocT:'Energy per project – one certificate each (totals must equal the meter)',allocAuto:'Calculated = remainder',allocDef:'Default: by the month\'s daily data ({0})',allocCap:'installed capacity',allocDaily:'daily data',
@@ -1139,6 +1144,7 @@ function mrOpenEditor(r,meterId,month){
   $('mrEC').value=r?r.expCurr:'';$('mrIC').value=r?r.impCurr:'';
   ['exp','imp'].forEach(function(k){$('mrPrev_'+k).innerHTML='';$('mrOcr_'+k).textContent='';$('mrFile_'+k).value='';$('mrCam_'+k).value='';$('mrClr_'+k).hidden=true;MR.ocrSeq[k]=(MR.ocrSeq[k]||0)+1;MR.cleared[k]=false;});
   if(r){r.meterPhotos.forEach(function(p){mrLoadPhoto(p.id,function(src){if((p.kind==='exp'||p.kind==='imp')&&!MR.ph[p.kind]&&!MR.cleared[p.kind]){$('mrPrev_'+p.kind).innerHTML='<img src="'+src+'">';$('mrClr_'+p.kind).hidden=false;}});});}
+  $('mrDel').style.visibility=r?'visible':'hidden';$('mrDel').textContent='🗑 '+mt('delCert');
   mrFillPrev();$('mrErr').textContent='';$('mrEditor').hidden=false;
 }
 function mrFillPrev(){
@@ -1289,17 +1295,24 @@ $('mrForm').onsubmit=function(e){e.preventDefault();
   API.saveMR(S.pw,rec,photos).then(function(){$('mrEditor').hidden=true;toast(mt('saved'));MR.year=rec.month.slice(0,4);return reload();})
     .catch(function(err){$('mrErr').textContent=String(err);}).then(function(){$('mrForm').classList.remove('loading');});
 };
-$('mrDel').onclick=function(){var r=MR.cur;if(!r||!confirm(mt('confirmDel',mrMeterName(mrMeter(r.meter)),mLabel(r.month))))return;
-  API.deleteMR(S.pw,r.id).then(function(){$('mrEditor').hidden=true;return reload();}).catch(function(err){$('mrErr').textContent=String(err);});};
+function mrLaterExists(r){return (S.mrs||[]).some(function(x){return x.meter===r.meter&&x.month>r.month;});}
+/* delete: pending → staff confirm; approved / signed → O&M head password */
+function mrDelete(r,errBox){if(!r)return;if(mrLaterExists(r)){$(errBox).textContent=mt('delLater');return;}
+  if(r.status!=='pending'){mrHead(r,'delete');return;}
+  if(!confirm(mt('confirmDel',mrMeterName(mrMeter(r.meter)),mLabel(r.month))))return;
+  API.deleteMR(S.pw,r.id).then(function(){$('mrEditor').hidden=true;$('mrView').hidden=true;toast(mt('deleted'));return reload();}).catch(function(err){$(errBox).textContent=String(err);});}
+$('mrDel').onclick=function(){mrDelete(MR.cur,'mrErr');};
 
 /* ---------- head approval ---------- */
-function mrHead(r,mode){MR.pending={r:r,mode:mode};$('mrHeadT').textContent=mode==='approve'?mt('headT'):mt('unapprove');$('mrHeadErr').textContent='';$('mrHeadPw').value='';
+function mrHead(r,mode){MR.pending={r:r,mode:mode};$('mrHeadT').textContent=mode==='approve'?mt('headT'):mode==='delete'?mt('delT'):mt('unapprove');
+  document.querySelector('#mrHead p[data-mt]').textContent=mode==='delete'?mt('delX'):mt('headX');$('mrHeadGo').textContent=mode==='delete'?mt('del'):mode==='approve'?mt('approve'):mt('unapprove');
+  $('mrHeadGo').className='btn '+(mode==='delete'?'dang':'pri');$('mrHeadErr').textContent='';$('mrHeadPw').value='';
   $('mrHeadSum').innerHTML='<b>'+esc(mrMeterName(mrMeter(r.meter)))+' · '+mLabel(r.month)+'</b><br>2.8.0: '+fmt(r.expPrev)+' → '+fmt(r.expCurr)+' = <b>'+fmt(r.expKwh)+' kWh</b><br>1.8.0: '+fmt(r.impPrev)+' → '+fmt(r.impCurr)+' = '+fmt(r.impKwh)+' kWh'+(mrMeter(r.meter).projects.length>1?'<br>'+mrMeter(r.meter).projects.map(function(p){return esc(pName(p))+': '+fmt(mrExpOf(r,p),2)+' / '+fmt(mrImpOf(r,p),2)+' kWh';}).join('<br>'):'');
   $('mrHeadNameBox').hidden=mode!=='approve';$('mrHead').hidden=false;}
 $('mrHeadCancel').onclick=function(){$('mrHead').hidden=true;};
 $('mrHeadGo').onclick=function(){var p=MR.pending,pw=$('mrHeadPw').value;$('mrHeadGo').disabled=true;
-  (p.mode==='approve'?API.approveMR(p.r.id,$('mrHeadName').value.trim(),pw):API.unapproveMR(p.r.id,pw))
-   .then(function(){$('mrHead').hidden=true;$('mrView').hidden=true;toast(p.mode==='approve'?mt('approved'):mt('unapproved'));return reload();})
+  (p.mode==='approve'?API.approveMR(p.r.id,$('mrHeadName').value.trim(),pw):p.mode==='delete'?API.deleteMRHead(p.r.id,pw):API.unapproveMR(p.r.id,pw))
+   .then(function(){$('mrHead').hidden=true;$('mrView').hidden=true;$('mrEditor').hidden=true;toast(p.mode==='approve'?mt('approved'):p.mode==='delete'?mt('deleted'):mt('unapproved'));return reload();})
    .catch(function(e){$('mrHeadErr').textContent=String(e)==='HEAD_PW'?mt('headBad'):String(e);}).then(function(){$('mrHeadGo').disabled=false;});};
 
 /* ---------- signed copy upload ---------- */
@@ -1330,10 +1343,11 @@ function mrView(r){var m=mrMeter(r.meter),sh=m.projects.length>1;
   if(S.staff&&r.status==='pending')a+='<button class="btn" data-v="edit">'+mt('edit')+'</button><button class="btn pri" data-v="approve">'+mt('approve')+'</button>';
   if(S.staff&&r.status==='approved'&&!r.signedPhotos.length)a+='<button class="btn" data-v="unapprove">'+mt('unapprove')+'</button>';
   if(S.staff&&r.status!=='pending')a+=ps.map(function(p){var done=mrProjSigned(r,p);return '<button class="btn'+(done?'':' pri')+'" data-v="upload"'+(p?' data-p="'+p+'"':'')+'>'+(done?mt('addMore')+(p?' · '+esc(pName(p)):''):(p?mt('uploadP',pName(p)):mt('upload')))+'</button>';}).join('');
-  $('mrViewAct').innerHTML=a+'<button class="btn" data-v="close">'+mt('close')+'</button>';
+  if(S.staff)a='<button class="btn dang" data-v="delete" style="margin-right:auto">🗑 '+mt('delCert')+'</button>'+a;
+  $('mrViewAct').innerHTML=a+'<button class="btn" data-v="close">'+mt('close')+'</button><div class="err" id="mrViewErr" style="width:100%;text-align:right"></div>';
   $('mrViewAct').onclick=function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.v;
     if(v==='close')$('mrView').hidden=true;else if(v==='print')mrPrint(r,b.dataset.p);else if(v==='edit'){$('mrView').hidden=true;mrOpenEditor(r);}
-    else if(v==='approve')mrHead(r,'approve');else if(v==='unapprove')mrHead(r,'unapprove');else if(v==='upload')mrUpload(r,b.dataset.p);};
+    else if(v==='approve')mrHead(r,'approve');else if(v==='unapprove')mrHead(r,'unapprove');else if(v==='upload')mrUpload(r,b.dataset.p);else if(v==='delete')mrDelete(r,'mrViewErr');};
   $('mrView').hidden=false;}
 /* ---------- printable A4 certificate (same layout as the EDL meter-reading form) ---------- */
 function mrCertHTML(r,m,p){var logo=(document.querySelector('.brand img.vs')||{}).src||'',ld=mrLaoDate(r.readDate||mrLastDay(r.month));
