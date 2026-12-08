@@ -167,7 +167,7 @@ body.locked main,body.locked .top select,body.locked #btnAdd,body.locked #modeBa
 .gatebtns[hidden]{display:none}
 #gate .err:empty,#bioOffer .err:empty{display:none}
 #bioBox[hidden]{display:none}
-#mrCard[hidden],#mrAllocBox[hidden],#mrHeadNameBox[hidden],#mrDocBox[hidden]{display:none}
+#mrClr_exp[hidden],#mrClr_imp[hidden],#mrCard[hidden],#mrAllocBox[hidden],#mrHeadNameBox[hidden],#mrDocBox[hidden]{display:none}
 .mrat{width:100%;border-collapse:collapse;font-size:12.5px}.mrat th{text-align:left;font-weight:600;color:var(--ink2);padding:3px 4px}.mrat td{padding:3px 4px;vertical-align:top}.mrat input{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit}.mrat input[readonly]{background:#f3f3f1}
 .mrbox{background:#fafaf8;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .mrprev img{max-width:100%;max-height:160px;border-radius:6px;margin-top:6px;display:block}
@@ -398,9 +398,9 @@ table.plan input{width:90px;text-align:center;border:1px solid #cfcec8;border-ra
     </div>
     <div class="f2">
       <div class="mrbox"><div class="shh" data-mt="photoExp"></div><label class="btn" style="display:inline-block;cursor:pointer"><span data-mt="take"></span><input id="mrCam_exp" type="file" accept="image/*" capture="environment" hidden></label> <label class="btn" style="display:inline-block;cursor:pointer"><span data-mt="gallery"></span><input id="mrFile_exp" type="file" accept="image/*,.jpg,.jpeg,.png,.heic,.heif,.webp" hidden></label>
-        <button class="btn sm" type="button" id="mrOcrBtn_exp" data-mt="ocr"></button><div class="mrprev" id="mrPrev_exp"></div><div class="mrocr" id="mrOcr_exp"></div></div>
+        <button class="btn sm" type="button" id="mrOcrBtn_exp" data-mt="ocr"></button> <button class="btn sm dang" type="button" id="mrClr_exp" data-mt="clearPh" hidden></button><div class="mrprev" id="mrPrev_exp"></div><div class="mrocr" id="mrOcr_exp"></div></div>
       <div class="mrbox"><div class="shh" data-mt="photoImp"></div><label class="btn" style="display:inline-block;cursor:pointer"><span data-mt="take"></span><input id="mrCam_imp" type="file" accept="image/*" capture="environment" hidden></label> <label class="btn" style="display:inline-block;cursor:pointer"><span data-mt="gallery"></span><input id="mrFile_imp" type="file" accept="image/*,.jpg,.jpeg,.png,.heic,.heif,.webp" hidden></label>
-        <button class="btn sm" type="button" id="mrOcrBtn_imp" data-mt="ocr"></button><div class="mrprev" id="mrPrev_imp"></div><div class="mrocr" id="mrOcr_imp"></div></div>
+        <button class="btn sm" type="button" id="mrOcrBtn_imp" data-mt="ocr"></button> <button class="btn sm dang" type="button" id="mrClr_imp" data-mt="clearPh" hidden></button><div class="mrprev" id="mrPrev_imp"></div><div class="mrocr" id="mrOcr_imp"></div></div>
     </div>
     <div class="mrbox" style="margin-top:10px"><div class="shh" data-mt="sec28"></div>
       <div class="f2"><div class="f"><label for="mrEC" data-mt="curr"></label><input id="mrEC" type="number" step="any" inputmode="decimal"></div><div class="f"><label for="mrEP" data-mt="prev"></label><input id="mrEP" type="number" step="any" inputmode="decimal"></div></div>
@@ -1044,7 +1044,7 @@ lo:{title:'📄 ໃບບັນທຶກການວັດແທກພະລັ�
  st1:'① ອອກໃບບັນທຶກ',st2:'② ເຊັນ ແລະ ຖ່າຍຮູບ',stPending:'ລໍຖ້າຫົວໜ້າ O&M ກວດ',stNone:'ຍັງບໍ່ອອກ',stDone:'ສຳເລັດ · ລໍຖ້ານຳສົ່ງບໍລິສັດ ເພື່ອຂໍຊຳລະຄ່າໄຟ',
  view:'👁 ເບິ່ງ',edit:'✏️ ແກ້ໄຂ',create:'＋ ສ້າງ',approve:'✔ ຮັບຮອງ',unapprove:'↩ ຍົກເລີກການຮັບຮອງ',print:'🖨 ພິມ A4',upload:'📷 ອັບໂຫຼດໃບທີ່ເຊັນ',addMore:'📷 ເພີ່ມຮູບ',del:'ລຶບ',
  edTitle:'ໃບບັນທຶກການວັດແທກ · {0} · {1}',readDate:'ວັນທີອ່ານກົງເຕີ (ເວລາ 24:00)',docNo:'ເລກທີເອກະສານ (ຖ້າມີ)',photoExp:'ຮູບກົງເຕີ 2.8.0 (ສົ່ງໄຟໃຫ້ ຟຟລ)',photoImp:'ຮູບກົງເຕີ 1.8.0 (ຮັບໄຟຈາກ ຟຟລ)',
- take:'📷 ຖ່າຍຮູບ',gallery:'🖼 ເລືອກຮູບໃນເຄື່ອງ',phLoading:'ກຳລັງໂຫຼດຮູບ…',photoErr:'ເປີດຮູບນີ້ບໍ່ໄດ້ ({0}). ກະລຸນາເລືອກຮູບ JPG/PNG ຫຼື ຖ່າຍຮູບໃໝ່',ocr:'🔍 ອ່ານຕົວເລກຈາກຮູບ',ocrBusy:'ກຳລັງອ່ານ… (ຄັ້ງທຳອິດອາດໃຊ້ເວລາ 10–30 ວິ)',ocrFound:'ອ່ານໄດ້ {0} · ກະລຸນາກວດກັບຮູບກ່ອນບັນທຶກ',ocrFail:'ອ່ານບໍ່ໄດ້ · ກະລຸນາພິມຕົວເລກເອງ',
+ take:'📷 ຖ່າຍຮູບ',gallery:'🖼 ເລືອກຮູບໃນເຄື່ອງ',clearPh:'🗑 ລ້າງຮູບ ແລະ ຕົວເລກ',cleared:'ລ້າງແລ້ວ · ເລືອກ ຫຼື ຖ່າຍຮູບໃໝ່ ແລ້ວກົດອ່ານຕົວເລກອີກຄັ້ງ',phLoading:'ກຳລັງໂຫຼດຮູບ…',photoErr:'ເປີດຮູບນີ້ບໍ່ໄດ້ ({0}). ກະລຸນາເລືອກຮູບ JPG/PNG ຫຼື ຖ່າຍຮູບໃໝ່',ocr:'🔍 ອ່ານຕົວເລກຈາກຮູບ',ocrBusy:'ກຳລັງອ່ານ… (ຄັ້ງທຳອິດອາດໃຊ້ເວລາ 10–30 ວິ)',ocrFound:'ອ່ານໄດ້ {0} · ກະລຸນາກວດກັບຮູບກ່ອນບັນທຶກ',ocrFail:'ອ່ານບໍ່ໄດ້ · ກະລຸນາພິມຕົວເລກເອງ',
  curr:'ເລກຄັ້ງນີ້',prev:'ເລກຄັ້ງກ່ອນ',diff:'ຜົນລົບ',mult:'ຕົວຄູນ',kwh:'kWh',prevFrom:'ຈາກໃບເດືອນ {0} (ລັອກໄວ້)',prevFirst:'ໃບທຳອິດຂອງກົງເຕີນີ້: ໃສ່ເລກຄັ້ງກ່ອນຈາກໃບເດືອນກ່ອນ',
  sec28:'2.8.0 · ສົ່ງໄຟໃຫ້ ຟຟລ',sec18:'1.8.0 · ຮັບໄຟຈາກ ຟຟລ',check:'ທຽບກັບຂໍ້ມູນລາຍວັນໃນແອັບ: {0} kWh · ຕ່າງກັນ {1}',checkWarn:'⚠ ຕ່າງກັນຫຼາຍກວ່າ 5% – ກວດຕົວເລກອີກຄັ້ງ',
  allocT:'ແບ່ງພະລັງງານໃຫ້ແຕ່ລະໂຄງການ – ອອກແຍກໃບລະໂຄງການ (ຜົນລວມຕ້ອງເທົ່າກັບກົງເຕີ)',allocAuto:'ຄິດໃຫ້ອັດຕະໂນມັດ = ສ່ວນທີ່ເຫຼືອ',allocDef:'ຄ່າເລີ່ມຕົ້ນ: ຕາມສັດສ່ວນຂໍ້ມູນລາຍວັນຂອງເດືອນ ({0})',allocCap:'ກຳລັງຕິດຕັ້ງ',allocDaily:'ຂໍ້ມູນລາຍວັນ',
@@ -1059,7 +1059,7 @@ en:{title:'📄 Monthly meter reading certificates',hint:'O&M staff photograph t
  st1:'① Certificate issued',st2:'② Signed & uploaded',stPending:'Waiting for O&M head check',stNone:'Not issued',stDone:'Complete · ready to send to the company for the payment request',
  view:'👁 View',edit:'✏️ Edit',create:'＋ Create',approve:'✔ Approve',unapprove:'↩ Withdraw approval',print:'🖨 Print A4',upload:'📷 Upload signed copy',addMore:'📷 Add photo',del:'Delete',
  edTitle:'Meter reading · {0} · {1}',readDate:'Reading date (24:00)',docNo:'Document no. (optional)',photoExp:'Meter photo 2.8.0 (export to EDL)',photoImp:'Meter photo 1.8.0 (import from EDL)',
- take:'📷 Take photo',gallery:'🖼 Choose from gallery',phLoading:'Loading photo…',photoErr:'Cannot open this photo ({0}). Please choose a JPG/PNG or take a new photo',ocr:'🔍 Read number from photo',ocrBusy:'Reading… (first time may take 10–30 s)',ocrFound:'Read {0} · please check against the photo before saving',ocrFail:'Could not read · please type the number',
+ take:'📷 Take photo',gallery:'🖼 Choose from gallery',clearPh:'🗑 Clear photo & number',cleared:'Cleared · choose or take a new photo, then read the number again',phLoading:'Loading photo…',photoErr:'Cannot open this photo ({0}). Please choose a JPG/PNG or take a new photo',ocr:'🔍 Read number from photo',ocrBusy:'Reading… (first time may take 10–30 s)',ocrFound:'Read {0} · please check against the photo before saving',ocrFail:'Could not read · please type the number',
  curr:'Current',prev:'Previous',diff:'Difference',mult:'Multiplier',kwh:'kWh',prevFrom:'From the {0} certificate (locked)',prevFirst:'First certificate for this meter: enter the previous reading from last month\'s certificate',
  sec28:'2.8.0 · export to EDL',sec18:'1.8.0 · import from EDL',check:'Daily data in the app: {0} kWh · difference {1}',checkWarn:'⚠ More than 5% difference – please re-check the readings',
  allocT:'Energy per project – one certificate each (totals must equal the meter)',allocAuto:'Calculated = remainder',allocDef:'Default: by the month\'s daily data ({0})',allocCap:'installed capacity',allocDaily:'daily data',
@@ -1070,7 +1070,7 @@ en:{title:'📄 Monthly meter reading certificates',hint:'O&M staff photograph t
  photos:'Meter photos',signed:'Signed copy',noPhoto:'No photo',createdBy:'Created by',approvedBy:'Approved by',signedAt:'Signed copy uploaded',loadingPh:'Loading photo…',
  todo:'{0} certificate due',shared:'Shared meter · one certificate per project',fromTot:'of meter total {0}',printP:'🖨 Print {0}',uploadP:'📷 Signed {0}',allocImpT:'1.8.0 import (total {0} kWh)',allocExpT:'2.8.0 export (total {0} kWh)',docP:'Document no.',proj:'Project',signedP:'Signed copy · {0}',errAllocI:'1.8.0 allocation total ({0}) does not equal {1} kWh',status:'Status',empty:'No certificates yet',viewerNote:'Only O&M staff can create and upload'}};
 function mt(k){var s=(MRT[LANG][k]!=null?MRT[LANG][k]:MRT.lo[k])||k,a=arguments;return s.replace(/\{(\d)\}/g,function(_,i){return a[+i+1];});}
-var MR={year:null,cur:null,ph:{exp:null,imp:null},pending:null};
+var MR={year:null,cur:null,ph:{exp:null,imp:null},pending:null,ocrSeq:{},cleared:{}};
 function mrMeter(id){return (S.meters||[]).filter(function(m){return m.id===id;})[0];}
 function mrPrev(meter,month){return (S.mrs||[]).filter(function(r){return r.meter===meter&&r.month<month;}).sort(function(a,b){return a.month<b.month?1:-1;})[0]||null;}
 function mrLastDay(month){return month+'-'+('0'+daysIn(month)).slice(-2);}
@@ -1132,8 +1132,8 @@ function mrOpenEditor(r,meterId,month){
   $('mrMonth').value=r?r.month:month;$('mrMonth').disabled=!!r;
   $('mrDate').value=r?r.readDate:mrLastDay($('mrMonth').value);$('mrDoc').value=r?r.docNo:'';$('mrNote').value=r?r.note:'';
   $('mrEC').value=r?r.expCurr:'';$('mrIC').value=r?r.impCurr:'';
-  ['exp','imp'].forEach(function(k){$('mrPrev_'+k).innerHTML='';$('mrOcr_'+k).textContent='';$('mrFile_'+k).value='';$('mrCam_'+k).value='';});
-  if(r){r.meterPhotos.forEach(function(p){mrLoadPhoto(p.id,function(src){if(p.kind==='exp'||p.kind==='imp')$('mrPrev_'+p.kind).innerHTML='<img src="'+src+'">';});});}
+  ['exp','imp'].forEach(function(k){$('mrPrev_'+k).innerHTML='';$('mrOcr_'+k).textContent='';$('mrFile_'+k).value='';$('mrCam_'+k).value='';$('mrClr_'+k).hidden=true;MR.ocrSeq[k]=(MR.ocrSeq[k]||0)+1;MR.cleared[k]=false;});
+  if(r){r.meterPhotos.forEach(function(p){mrLoadPhoto(p.id,function(src){if((p.kind==='exp'||p.kind==='imp')&&!MR.ph[p.kind]&&!MR.cleared[p.kind]){$('mrPrev_'+p.kind).innerHTML='<img src="'+src+'">';$('mrClr_'+p.kind).hidden=false;}});});}
   mrFillPrev();$('mrErr').textContent='';$('mrEditor').hidden=false;
 }
 function mrFillPrev(){
@@ -1186,13 +1186,17 @@ function mrCompress(file){var MAX=1600;
   if(window.createImageBitmap){try{return createImageBitmap(file,{imageOrientation:'from-image'}).then(function(b){var d=draw(b,b.width,b.height);if(b.close)b.close();return d;}).catch(viaImg);}catch(e){}}
   return viaImg();}
 function mrPickPhoto(k,inp){var f=inp.files&&inp.files[0];if(!f)return;$('mrOcr_'+k).textContent=mt('phLoading');
-  mrCompress(f).then(function(d){MR.ph[k]=d;$('mrPrev_'+k).innerHTML='<img src="'+d+'">';$('mrOcr_'+k).textContent='';$('mrErr').textContent='';})
+  mrCompress(f).then(function(d){MR.ph[k]=d;MR.cleared[k]=false;MR.ocrSeq[k]=(MR.ocrSeq[k]||0)+1;$('mrPrev_'+k).innerHTML='<img src="'+d+'">';$('mrOcr_'+k).textContent='';$('mrErr').textContent='';$('mrClr_'+k).hidden=false;})
     .catch(function(){$('mrOcr_'+k).textContent=mt('photoErr',(f.name||'')+(f.type?' · '+f.type:''));}).then(function(){inp.value='';});}
 ['exp','imp'].forEach(function(k){
   ['mrFile_','mrCam_'].forEach(function(id){$(id+k).addEventListener('change',function(){mrPickPhoto(k,this);});});
   $('mrOcrBtn_'+k).onclick=function(){var src=MR.ph[k]||($('mrPrev_'+k).querySelector('img')||{}).src;if(!src)return;$('mrOcr_'+k).textContent=mt('ocrBusy');
-    mrOCR(src).then(function(n){if(n==null){$('mrOcr_'+k).textContent=mt('ocrFail');return;}$(k==='exp'?'mrEC':'mrIC').value=n;mrCalc();$('mrOcr_'+k).textContent=mt('ocrFound',fmt(n));})
-      .catch(function(){$('mrOcr_'+k).textContent=mt('ocrFail');});};
+    var seq=MR.ocrSeq[k]=(MR.ocrSeq[k]||0)+1; /* a result from an older (cleared/replaced) photo is ignored */
+    mrOCR(src).then(function(n){if(seq!==MR.ocrSeq[k])return;if(n==null){$('mrOcr_'+k).textContent=mt('ocrFail');return;}$(k==='exp'?'mrEC':'mrIC').value=n;mrCalc();$('mrOcr_'+k).textContent=mt('ocrFound',fmt(n));})
+      .catch(function(){if(seq===MR.ocrSeq[k])$('mrOcr_'+k).textContent=mt('ocrFail');});};
+  $('mrClr_'+k).onclick=function(){MR.ph[k]=null;MR.cleared[k]=true;MR.ocrSeq[k]=(MR.ocrSeq[k]||0)+1;
+    $('mrPrev_'+k).innerHTML='';$('mrFile_'+k).value='';$('mrCam_'+k).value='';$(k==='exp'?'mrEC':'mrIC').value='';mrCalc();
+    $('mrClr_'+k).hidden=true;$('mrOcr_'+k).textContent=mt('cleared');};
 });
 /* OCR (beta): Tesseract.js loaded on demand from jsDelivr, digits only; staff must always confirm the number */
 var _tess=null;
@@ -1208,7 +1212,7 @@ $('mrForm').onsubmit=function(e){e.preventDefault();
   var m=mrMeter($('mrMeter').value),c=mrCalc();
   if($('mrEC').value===''||$('mrEP').value===''||$('mrIC').value===''||$('mrIP').value===''){$('mrErr').textContent=mt('errReq');return;}
   if(c.ed<0||c.id<0){$('mrErr').textContent=mt('errNeg');return;}
-  if(!MR.ph.exp&&!(MR.cur&&MR.cur.meterPhotos.some(function(p){return p.kind==='exp';}))){$('mrErr').textContent=mt('errPhoto');return;}
+  if(!MR.ph.exp&&(MR.cleared.exp||!(MR.cur&&MR.cur.meterPhotos.some(function(p){return p.kind==='exp';})))){$('mrErr').textContent=mt('errPhoto');return;}
   var alloc={};if(m.projects.length>1){var tot=0,toti=0;alloc.imp={};alloc.doc={};
     $('mrAlloc').querySelectorAll('input').forEach(function(i){var p=i.dataset.p;if(i.dataset.k==='exp'){alloc[p]=+i.value||0;tot+=alloc[p];}else if(i.dataset.k==='imp'){alloc.imp[p]=+i.value||0;toti+=alloc.imp[p];}else alloc.doc[p]=i.value.trim();});
     if(Math.abs(tot-c.ek)>0.011||m.projects.some(function(p){return alloc[p]<0;})){$('mrErr').textContent=mt('errAlloc',fmt(tot,2),fmt(c.ek,2));return;}
@@ -1378,7 +1382,7 @@ $('btnCsv').onclick=function(){
   for(var d=1;d<=daysIn(m);d++){var iso=m+'-'+('0'+d).slice(-2),r=K[p.id+'|'+iso];lines.push([usDate(iso),r?r.kwh:'',r?rev(r).toFixed(3):'',r?pf(r).toFixed(4):'',r&&r.irr!=null?r.irr:'','"'+(r?r.note:'').replace(/"/g,'""')+'"'].join(','));}
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));a.download=p.id+'_Generation_'+m+'.csv';document.body.appendChild(a);a.click();a.remove();
 };
-var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){renderDaily();renderRevenue();renderMonthly();renderPlan();},150);});
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(!S.month)return;renderDaily();renderRevenue();renderMonthly();renderPlan();},150);});
 
 /* ================= BOOT ================= */
 function reload(){$('loadBadge').style.display='';return API.load().then(function(d){$('loadBadge').style.display='none';
