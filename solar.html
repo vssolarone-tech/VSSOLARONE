@@ -605,8 +605,8 @@ function lsGet(k){try{var s=localStorage.getItem(k);return s?JSON.parse(s):null;
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var mem=null;
 function local(){if(!mem){mem={records:lsGet('solarGen.v1')||JSON.parse($('seed').textContent),plans:lsGet('solarPlan.v1')||JSON.parse($('seedPlans').textContent),mrs:[],photos:{},
-  meters:[{id:'NAMPA',name:'ໂຮງງານຜະລິດໄຟຟ້າ ພະລັງງານແສງຕາເວັນ ນ້ຳປາ 3MW',projects:['Nampa'],meterNo:'251982648',site:'ບ້ານ ນ້ຳປາ, ເມືອງ ບໍລິຄັນ, ແຂວງ ບໍລິຄຳໄຊ',line:'ສາຍສົ່ງ 22kV Solar Farm 3MW ໄປຫາ Feeder F2 ຂອງສະຖານີໄຟຟ້າ ປາກຊັນ',branch:'ລັດວິສາຫະກິດໄຟຟ້າລາວ ສາຂາໄຟຟ້າແຂວງ ບໍລິຄຳໄຊ',district:'ຫ້ອງການໄຟຟ້າ ເມືອງບໍລິຄັນ',city:'ນະຄອນຫຼວງວຽງຈັນ',mult:1,footer:''},
-          {id:'TBPS',name:'ໂຮງງານຜະລິດໄຟຟ້າ ພະລັງງານແສງຕາເວັນ ທ່າບົກ 2.5MW + ໂພນສະຫວັນ 2MW',projects:['Thabok','Phonsavanh'],meterNo:'251982625',site:'ສາຂາ ເມືອງ ທ່າພະບາດ, ແຂວງ ບໍລິຄຳໄຊ',line:'ສາຍສົ່ງ 22kV Solar Farm ໄປຫາ Feeder F4 ຂອງສະຖານີໄຟຟ້າ ທ່າບົກ',branch:'ລັດວິສາຫະກິດໄຟຟ້າລາວ ສາຂາໄຟຟ້າແຂວງ ບໍລິຄຳໄຊ',district:'ຫ້ອງການໄຟຟ້າ ເມືອງທ່າພະບາດ',city:'ນະຄອນຫຼວງວຽງຈັນ',mult:1,footer:''}]};autoPlanLocal();}return mem;}
+  meters:[{id:'NAMPA',name:'ໂຮງງານຜະລິດໄຟຟ້າ ພະລັງງານແສງຕາເວັນ ນ້ຳປາ 3MW',projects:['Nampa'],meterNo:'251982648',exportReg:'1.8.0',site:'ບ້ານ ນ້ຳປາ, ເມືອງ ບໍລິຄັນ, ແຂວງ ບໍລິຄຳໄຊ',line:'ສາຍສົ່ງ 22kV Solar Farm 3MW ໄປຫາ Feeder F2 ຂອງສະຖານີໄຟຟ້າ ປາກຊັນ',branch:'ລັດວິສາຫະກິດໄຟຟ້າລາວ ສາຂາໄຟຟ້າແຂວງ ບໍລິຄຳໄຊ',district:'ຫ້ອງການໄຟຟ້າ ເມືອງບໍລິຄັນ',city:'ນະຄອນຫຼວງວຽງຈັນ',mult:1,footer:''},
+          {id:'TBPS',name:'ໂຮງງານຜະລິດໄຟຟ້າ ພະລັງງານແສງຕາເວັນ ທ່າບົກ 2.5MW + ໂພນສະຫວັນ 2MW',projects:['Thabok','Phonsavanh'],meterNo:'251982625',exportReg:'2.8.0',site:'ສາຂາ ເມືອງ ທ່າພະບາດ, ແຂວງ ບໍລິຄຳໄຊ',line:'ສາຍສົ່ງ 22kV Solar Farm ໄປຫາ Feeder F4 ຂອງສະຖານີໄຟຟ້າ ທ່າບົກ',branch:'ລັດວິສາຫະກິດໄຟຟ້າລາວ ສາຂາໄຟຟ້າແຂວງ ບໍລິຄຳໄຊ',district:'ຫ້ອງການໄຟຟ້າ ເມືອງທ່າພະບາດ',city:'ນະຄອນຫຼວງວຽງຈັນ',mult:1,footer:''}]};autoPlanLocal();}return mem;}
 function persist(){lsSet('solarGen.v1',mem.records);lsSet('solarPlan.v1',mem.plans);}
 function autoPlanLocal(){var d=new Date();if(d.getMonth()===10){var Y=d.getFullYear()+1;if(!mem.plans.some(function(p){return p.y===Y;})){mem.plans=mem.plans.concat(computePlans(Y,mem.records,mem.plans));persist();}}}
 var API={
@@ -1062,36 +1062,40 @@ $('edDel').onclick=function(){
 var LOCAL_HEAD_PW='omhead2026'; // preview mode only – with API_URL the head password is checked by Apps Script
 var MRT={
 lo:{title:'📄 ໃບບັນທຶກການວັດແທກພະລັງງານໄຟຟ້າ (ລາຍເດືອນ)',hint:'ພະນັກງານ O&M ຖ່າຍຮູບກົງເຕີມື້ສຸດທ້າຍຂອງເດືອນ → ຫົວໜ້າ O&M ຮັບຮອງ → ພິມ A4 ໄປເຊັນ ຟຟລ ເມືອງ ແລະ ແຂວງ → ຖ່າຍຮູບໃບທີ່ເຊັນແລ້ວເຂົ້າລະບົບ',
- newBtn:'＋ ສ້າງໃບບັນທຶກ',year:'ປີ',month:'ເດືອນ',meter:'ກົງເຕີ',reading:'ເລກກົງເຕີ 2.8.0 (ຄັ້ງກ່ອນ → ຄັ້ງນີ້)',exp:'ສົ່ງໃຫ້ ຟຟລ (kWh)',imp:'ຮັບຈາກ ຟຟລ (kWh)',alloc:'ແບ່ງໃຫ້ໂຄງການ',
+ newBtn:'＋ ສ້າງໃບບັນທຶກ',year:'ປີ',month:'ເດືອນ',meter:'ກົງເຕີ',reading:'ເລກກົງເຕີສົ່ງໄຟ (ຄັ້ງກ່ອນ → ຄັ້ງນີ້)',exp:'ສົ່ງໃຫ້ ຟຟລ (kWh)',imp:'ຮັບຈາກ ຟຟລ (kWh)',alloc:'ແບ່ງໃຫ້ໂຄງການ',
  st1:'① ອອກໃບບັນທຶກ',st2:'② ເຊັນ ແລະ ຖ່າຍຮູບ',stPending:'ລໍຖ້າຫົວໜ້າ O&M ກວດ',stNone:'ຍັງບໍ່ອອກ',stDone:'ສຳເລັດ · ລໍຖ້ານຳສົ່ງບໍລິສັດ ເພື່ອຂໍຊຳລະຄ່າໄຟ',
  view:'👁 ເບິ່ງ',edit:'✏️ ແກ້ໄຂ',create:'＋ ສ້າງ',approve:'✔ ຮັບຮອງ',unapprove:'↩ ຍົກເລີກການຮັບຮອງ',print:'🖨 ພິມ A4',upload:'📷 ອັບໂຫຼດໃບທີ່ເຊັນ',addMore:'📷 ເພີ່ມຮູບ',del:'ລຶບ',
- edTitle:'ໃບບັນທຶກການວັດແທກ · {0} · {1}',readDate:'ວັນທີອ່ານກົງເຕີ (ເວລາ 24:00)',docNo:'ເລກທີເອກະສານ (ຖ້າມີ)',photoExp:'ຮູບກົງເຕີ 2.8.0 (ສົ່ງໄຟໃຫ້ ຟຟລ)',photoImp:'ຮູບກົງເຕີ 1.8.0 (ຮັບໄຟຈາກ ຟຟລ)',
+ edTitle:'ໃບບັນທຶກການວັດແທກ · {0} · {1}',readDate:'ວັນທີອ່ານກົງເຕີ (ເວລາ 24:00)',docNo:'ເລກທີເອກະສານ (ຖ້າມີ)',photoExp:'ຮູບກົງເຕີ {E} (ສົ່ງໄຟໃຫ້ ຟຟລ)',photoImp:'ຮູບກົງເຕີ {I} (ຮັບໄຟຈາກ ຟຟລ)',
  take:'📷 ຖ່າຍຮູບ',gallery:'🖼 ເລືອກຮູບໃນເຄື່ອງ',clearPh:'🗑 ລ້າງຮູບ ແລະ ຕົວເລກ',cropT:'ເລືອກບ່ອນຕົວເລກ',delCert:'ລຶບໃບບັນທຶກ',deleted:'ລຶບໃບບັນທຶກແລ້ວ',delT:'ລຶບໃບບັນທຶກທີ່ຮັບຮອງແລ້ວ',delX:'ໃບນີ້ຮັບຮອງ ຫຼື ເຊັນແລ້ວ. ການລຶບຕ້ອງໃຊ້ລະຫັດຫົວໜ້າ O&M. ຮູບກົງເຕີ ແລະ ຮູບໃບທີ່ເຊັນ ຈະຖືກຍ້າຍໄປຖັງຂີ້ເຫຍື້ອໃນ Drive (ກູ້ຄືນໄດ້ 30 ວັນ). ຈາກນັ້ນສ້າງໃບໃໝ່ໃຫ້ຖືກຕ້ອງ.',delLater:'ລຶບບໍ່ໄດ້: ມີໃບຂອງເດືອນຫຼັງທີ່ໃຊ້ເລກຂອງໃບນີ້ເປັນເລກຄັ້ງກ່ອນ · ກະລຸນາລຶບໃບເດືອນຫຼັງກ່ອນ',cropHint:'ໃຊ້ນິ້ວລາກກອບໃຫ້ກວມສະເພາະແຖວຕົວເລກ (ເຊັ່ນ 8423kWh) ບໍ່ໃຫ້ກວມ S/N ຫຼື ໂຕໜັງສືອື່ນ. ຮູບທີ່ອ່ານງ່າຍ: ຖ່າຍຊື່ໆ ໜ້າຈໍ, ໃກ້ໆ, ບໍ່ມີແສງສະທ້ອນ',cropGo:'🔍 ອ່ານຕົວເລກໃນກອບ',ocrAlt:'ອາດເປັນ {0}',ocrLow:'ນ້ອຍກວ່າເລກຄັ້ງກ່ອນ ({0}) – ອ່ານຜິດ',cleared:'ລ້າງແລ້ວ · ເລືອກ ຫຼື ຖ່າຍຮູບໃໝ່ ແລ້ວກົດອ່ານຕົວເລກອີກຄັ້ງ',phLoading:'ກຳລັງໂຫຼດຮູບ…',photoErr:'ເປີດຮູບນີ້ບໍ່ໄດ້ ({0}). ກະລຸນາເລືອກຮູບ JPG/PNG ຫຼື ຖ່າຍຮູບໃໝ່',ocr:'🔍 ອ່ານຕົວເລກຈາກຮູບ',ocrBusy:'ກຳລັງອ່ານ… (ຄັ້ງທຳອິດອາດໃຊ້ເວລາ 10–30 ວິ)',ocrFound:'ອ່ານໄດ້ {0} · ກະລຸນາກວດກັບຮູບກ່ອນບັນທຶກ',ocrFail:'ອ່ານບໍ່ໄດ້ · ລອງລາກກອບໃໝ່ໃຫ້ກວມແຖວຕົວເລກແຖວດຽວ ຫຼື ພິມຕົວເລກເອງ',
  curr:'ເລກຄັ້ງນີ້',prev:'ເລກຄັ້ງກ່ອນ',diff:'ຜົນລົບ',mult:'ຕົວຄູນ',kwh:'kWh',prevFrom:'ຈາກໃບເດືອນ {0} (ລັອກໄວ້)',prevFirst:'ໃບທຳອິດຂອງກົງເຕີນີ້: ໃສ່ເລກຄັ້ງກ່ອນຈາກໃບເດືອນກ່ອນ',
- sec28:'2.8.0 · ສົ່ງໄຟໃຫ້ ຟຟລ',sec18:'1.8.0 · ຮັບໄຟຈາກ ຟຟລ',check:'ທຽບກັບຂໍ້ມູນລາຍວັນໃນແອັບ: {0} kWh · ຕ່າງກັນ {1}',checkWarn:'⚠ ຕ່າງກັນຫຼາຍກວ່າ 5% – ກວດຕົວເລກອີກຄັ້ງ',
+ sec28:'{E} · ສົ່ງໄຟໃຫ້ ຟຟລ',sec18:'{I} · ຮັບໄຟຈາກ ຟຟລ',check:'ທຽບກັບຂໍ້ມູນລາຍວັນໃນແອັບ: {0} kWh · ຕ່າງກັນ {1}',checkWarn:'⚠ ຕ່າງກັນຫຼາຍກວ່າ 5% – ກວດຕົວເລກອີກຄັ້ງ',
  allocT:'ແບ່ງພະລັງງານໃຫ້ແຕ່ລະໂຄງການ – ອອກແຍກໃບລະໂຄງການ (ຜົນລວມຕ້ອງເທົ່າກັບກົງເຕີ)',allocAuto:'ຄິດໃຫ້ອັດຕະໂນມັດ = ສ່ວນທີ່ເຫຼືອ',allocDef:'ຄ່າເລີ່ມຕົ້ນ: ຕາມສັດສ່ວນຂໍ້ມູນລາຍວັນຂອງເດືອນ ({0})',allocCap:'ກຳລັງຕິດຕັ້ງ',allocDaily:'ຂໍ້ມູນລາຍວັນ',
  note:'ໝາຍເຫດ',save:'ບັນທຶກ (ສົ່ງໃຫ້ຫົວໜ້າ O&M ກວດ)',cancel:'ຍົກເລີກ',close:'ປິດ',saved:'ບັນທຶກແລ້ວ · ລໍຖ້າຫົວໜ້າ O&M ຮັບຮອງ',
- errNeg:'ເລກຄັ້ງນີ້ ຕ້ອງບໍ່ນ້ອຍກວ່າເລກຄັ້ງກ່ອນ',errReq:'ກະລຸນາໃສ່ເລກກົງເຕີ 2.8.0 ແລະ 1.8.0 ໃຫ້ຄົບ',errAlloc:'ຜົນລວມການແບ່ງ ({0}) ບໍ່ເທົ່າກັບ {1} kWh',errPhoto:'ກະລຸນາເພີ່ມຮູບກົງເຕີ 2.8.0',
+ errNeg:'ເລກຄັ້ງນີ້ ຕ້ອງບໍ່ນ້ອຍກວ່າເລກຄັ້ງກ່ອນ',errReq:'ກະລຸນາໃສ່ເລກກົງເຕີ {E} ແລະ {I} ໃຫ້ຄົບ',errAlloc:'ຜົນລວມການແບ່ງ ({0}) ບໍ່ເທົ່າກັບ {1} kWh',errPhoto:'ກະລຸນາເພີ່ມຮູບກົງເຕີ {E}',
  headT:'ຫົວໜ້າ O&M ຮັບຮອງ',headX:'ກວດຕົວເລກກັບຮູບກົງເຕີແລ້ວ ຢືນຢັນວ່າຖືກຕ້ອງ. ຫຼັງຮັບຮອງ ຈະແກ້ໄຂບໍ່ໄດ້ ແລະ ພິມອອກໄດ້.',headName:'ຊື່ຫົວໜ້າ O&M',headPw:'ລະຫັດຫົວໜ້າ O&M',headBad:'ລະຫັດຫົວໜ້າ O&M ບໍ່ຖືກຕ້ອງ',
  approved:'ຮັບຮອງແລ້ວ ✓ ພິມໄດ້',unapproved:'ຍົກເລີກການຮັບຮອງແລ້ວ',signedOk:'ບັນທຶກໃບທີ່ເຊັນແລ້ວ ✓',confirmDel:'ລຶບໃບບັນທຶກ {0} ເດືອນ {1} ?',
  photos:'ຮູບກົງເຕີ',signed:'ໃບທີ່ເຊັນແລ້ວ',noPhoto:'ບໍ່ມີຮູບ',createdBy:'ສ້າງໂດຍ',approvedBy:'ຮັບຮອງໂດຍ',signedAt:'ອັບໂຫຼດໃບເຊັນ',loadingPh:'ກຳລັງໂຫຼດຮູບ…',
- todo:'ຕ້ອງອອກໃບເດືອນ {0}',shared:'ກົງເຕີລວມ · ອອກແຍກໃບລະໂຄງການ',fromTot:'ຈາກກົງເຕີລວມ {0}',printP:'🖨 ພິມ {0}',uploadP:'📷 ໃບເຊັນ {0}',allocImpT:'1.8.0 ຮັບໄຟ (ລວມ {0} kWh)',allocExpT:'2.8.0 ສົ່ງໄຟ (ລວມ {0} kWh)',docP:'ເລກທີເອກະສານ',proj:'ໂຄງການ',signedP:'ໃບທີ່ເຊັນແລ້ວ · {0}',errAllocI:'ຜົນລວມການແບ່ງ 1.8.0 ({0}) ບໍ່ເທົ່າກັບ {1} kWh',status:'ສະຖານະ',empty:'ຍັງບໍ່ມີໃບບັນທຶກ',viewerNote:'ສະເພາະພະນັກງານ O&M ສ້າງ ແລະ ອັບໂຫຼດໄດ້'},
+ todo:'ຕ້ອງອອກໃບເດືອນ {0}',shared:'ກົງເຕີລວມ · ອອກແຍກໃບລະໂຄງການ',fromTot:'ຈາກກົງເຕີລວມ {0}',printP:'🖨 ພິມ {0}',uploadP:'📷 ໃບເຊັນ {0}',allocImpT:'{I} ຮັບໄຟ (ລວມ {0} kWh)',allocExpT:'{E} ສົ່ງໄຟ (ລວມ {0} kWh)',docP:'ເລກທີເອກະສານ',proj:'ໂຄງການ',signedP:'ໃບທີ່ເຊັນແລ້ວ · {0}',errAllocI:'ຜົນລວມການແບ່ງ {I} ({0}) ບໍ່ເທົ່າກັບ {1} kWh',status:'ສະຖານະ',empty:'ຍັງບໍ່ມີໃບບັນທຶກ',viewerNote:'ສະເພາະພະນັກງານ O&M ສ້າງ ແລະ ອັບໂຫຼດໄດ້'},
 en:{title:'📄 Monthly meter reading certificates',hint:'O&M staff photograph the meter on the last day of the month → O&M head approves → print A4 for EDL district & provincial signatures → upload the signed copy',
- newBtn:'＋ New certificate',year:'Year',month:'Month',meter:'Meter',reading:'Meter 2.8.0 (previous → current)',exp:'Export to EDL (kWh)',imp:'Import from EDL (kWh)',alloc:'Allocation',
+ newBtn:'＋ New certificate',year:'Year',month:'Month',meter:'Meter',reading:'Export register (previous → current)',exp:'Export to EDL (kWh)',imp:'Import from EDL (kWh)',alloc:'Allocation',
  st1:'① Certificate issued',st2:'② Signed & uploaded',stPending:'Waiting for O&M head check',stNone:'Not issued',stDone:'Complete · ready to send to the company for the payment request',
  view:'👁 View',edit:'✏️ Edit',create:'＋ Create',approve:'✔ Approve',unapprove:'↩ Withdraw approval',print:'🖨 Print A4',upload:'📷 Upload signed copy',addMore:'📷 Add photo',del:'Delete',
- edTitle:'Meter reading · {0} · {1}',readDate:'Reading date (24:00)',docNo:'Document no. (optional)',photoExp:'Meter photo 2.8.0 (export to EDL)',photoImp:'Meter photo 1.8.0 (import from EDL)',
+ edTitle:'Meter reading · {0} · {1}',readDate:'Reading date (24:00)',docNo:'Document no. (optional)',photoExp:'Meter photo {E} (export to EDL)',photoImp:'Meter photo {I} (import from EDL)',
  take:'📷 Take photo',gallery:'🖼 Choose from gallery',clearPh:'🗑 Clear photo & number',cropT:'Select the reading',delCert:'Delete certificate',deleted:'Certificate deleted',delT:'Delete an approved certificate',delX:'This certificate is approved or signed. Deleting needs the O&M head password. Its meter and signed photos move to the Drive trash (recoverable for 30 days). Then create a corrected certificate.',delLater:'Cannot delete: a later month uses this reading as its previous reading · delete the later certificate first',cropHint:'Drag a box around the reading line only (e.g. 8423kWh) – not the S/N or other text. Best photos: straight on, close, no reflection',cropGo:'🔍 Read the boxed number',ocrAlt:'could be {0}',ocrLow:'lower than the previous reading ({0}) – misread',cleared:'Cleared · choose or take a new photo, then read the number again',phLoading:'Loading photo…',photoErr:'Cannot open this photo ({0}). Please choose a JPG/PNG or take a new photo',ocr:'🔍 Read number from photo',ocrBusy:'Reading… (first time may take 10–30 s)',ocrFound:'Read {0} · please check against the photo before saving',ocrFail:'Could not read · box only the number line and try again, or type the number',
  curr:'Current',prev:'Previous',diff:'Difference',mult:'Multiplier',kwh:'kWh',prevFrom:'From the {0} certificate (locked)',prevFirst:'First certificate for this meter: enter the previous reading from last month\'s certificate',
- sec28:'2.8.0 · export to EDL',sec18:'1.8.0 · import from EDL',check:'Daily data in the app: {0} kWh · difference {1}',checkWarn:'⚠ More than 5% difference – please re-check the readings',
+ sec28:'{E} · export to EDL',sec18:'{I} · import from EDL',check:'Daily data in the app: {0} kWh · difference {1}',checkWarn:'⚠ More than 5% difference – please re-check the readings',
  allocT:'Energy per project – one certificate each (totals must equal the meter)',allocAuto:'Calculated = remainder',allocDef:'Default: by the month\'s daily data ({0})',allocCap:'installed capacity',allocDaily:'daily data',
  note:'Note',save:'Save (send to O&M head)',cancel:'Cancel',close:'Close',saved:'Saved · waiting for O&M head approval',
- errNeg:'Current reading must not be lower than the previous one',errReq:'Please enter both 2.8.0 and 1.8.0 readings',errAlloc:'Allocation total ({0}) does not equal {1} kWh',errPhoto:'Please add the 2.8.0 meter photo',
+ errNeg:'Current reading must not be lower than the previous one',errReq:'Please enter both {E} and {I} readings',errAlloc:'Allocation total ({0}) does not equal {1} kWh',errPhoto:'Please add the {E} (export) meter photo',
  headT:'O&M head approval',headX:'Check the readings against the meter photos and confirm. After approval the certificate is locked and can be printed.',headName:'O&M head name',headPw:'O&M head password',headBad:'Incorrect O&M head password',
  approved:'Approved ✓ ready to print',unapproved:'Approval withdrawn',signedOk:'Signed copy saved ✓',confirmDel:'Delete the {0} certificate for {1}?',
  photos:'Meter photos',signed:'Signed copy',noPhoto:'No photo',createdBy:'Created by',approvedBy:'Approved by',signedAt:'Signed copy uploaded',loadingPh:'Loading photo…',
- todo:'{0} certificate due',shared:'Shared meter · one certificate per project',fromTot:'of meter total {0}',printP:'🖨 Print {0}',uploadP:'📷 Signed {0}',allocImpT:'1.8.0 import (total {0} kWh)',allocExpT:'2.8.0 export (total {0} kWh)',docP:'Document no.',proj:'Project',signedP:'Signed copy · {0}',errAllocI:'1.8.0 allocation total ({0}) does not equal {1} kWh',status:'Status',empty:'No certificates yet',viewerNote:'Only O&M staff can create and upload'}};
-function mt(k){var s=(MRT[LANG][k]!=null?MRT[LANG][k]:MRT.lo[k])||k,a=arguments;return s.replace(/\{(\d)\}/g,function(_,i){return a[+i+1];});}
+ todo:'{0} certificate due',shared:'Shared meter · one certificate per project',fromTot:'of meter total {0}',printP:'🖨 Print {0}',uploadP:'📷 Signed {0}',allocImpT:'{I} import (total {0} kWh)',allocExpT:'{E} export (total {0} kWh)',docP:'Document no.',proj:'Project',signedP:'Signed copy · {0}',errAllocI:'{I} allocation total ({0}) does not equal {1} kWh',status:'Status',empty:'No certificates yet',viewerNote:'Only O&M staff can create and upload'}};
+function mt(k){var s=(MRT[LANG][k]!=null?MRT[LANG][k]:MRT.lo[k])||k,a=arguments,R=(typeof MR!=='undefined'&&MR.reg)||{E:'2.8.0',I:'1.8.0'};
+  return s.replace(/\{(\d)\}/g,function(_,i){return a[+i+1];}).replace(/\{E\}/g,R.E).replace(/\{I\}/g,R.I);}
+/* which register is "export to EDL" is set per meter (Meters sheet, column ExportReg) – the other one is "import from EDL" */
+function mrRegs(m){var e=m&&String(m.exportReg||'').trim()==='1.8.0'?'1.8.0':'2.8.0';return {E:e,I:e==='2.8.0'?'1.8.0':'2.8.0'};}
+function mrSetReg(m){MR.reg=mrRegs(m);document.querySelectorAll('#mrForm [data-mt]').forEach(function(el){el.textContent=mt(el.dataset.mt);});}
 var MR={year:null,cur:null,ph:{exp:null,imp:null},pending:null,ocrSeq:{},cleared:{}};
 function mrMeter(id){return (S.meters||[]).filter(function(m){return m.id===id;})[0];}
 function mrPrev(meter,month){return (S.mrs||[]).filter(function(r){return r.meter===meter&&r.month<month;}).sort(function(a,b){return a.month<b.month?1:-1;})[0]||null;}
@@ -1160,7 +1164,7 @@ function mrOpenEditor(r,meterId,month){
   mrFillPrev();$('mrErr').textContent='';$('mrEditor').hidden=false;
 }
 function mrFillPrev(){
-  var meter=$('mrMeter').value,month=$('mrMonth').value,p=mrPrev(meter,month),m=mrMeter(meter);
+  var meter=$('mrMeter').value,month=$('mrMonth').value,p=mrPrev(meter,month),m=mrMeter(meter);mrSetReg(m);
   if(!MR.cur||MR.cur.month!==month){$('mrDate').value=mrLastDay(month);}
   if(p){$('mrEP').value=p.expCurr;$('mrIP').value=p.impCurr;$('mrEP').readOnly=$('mrIP').readOnly=true;$('mrPrevInfo').textContent=mt('prevFrom',mLabel(p.month));}
   else{if(!MR.cur){$('mrEP').value='';$('mrIP').value='';}else{$('mrEP').value=MR.cur.expPrev;$('mrIP').value=MR.cur.impPrev;}$('mrEP').readOnly=$('mrIP').readOnly=false;$('mrPrevInfo').textContent=mt('prevFirst');}
@@ -1319,7 +1323,7 @@ $('mrDel').onclick=function(){mrDelete(MR.cur,'mrErr');};
 function mrHead(r,mode){MR.pending={r:r,mode:mode};$('mrHeadT').textContent=mode==='approve'?mt('headT'):mode==='delete'?mt('delT'):mt('unapprove');
   document.querySelector('#mrHead p[data-mt]').textContent=mode==='delete'?mt('delX'):mt('headX');$('mrHeadGo').textContent=mode==='delete'?mt('del'):mode==='approve'?mt('approve'):mt('unapprove');
   $('mrHeadGo').className='btn '+(mode==='delete'?'dang':'pri');$('mrHeadErr').textContent='';$('mrHeadPw').value='';
-  $('mrHeadSum').innerHTML='<b>'+esc(mrMeterName(mrMeter(r.meter)))+' · '+mLabel(r.month)+'</b><br>2.8.0: '+fmt(r.expPrev)+' → '+fmt(r.expCurr)+' = <b>'+fmt(r.expKwh)+' kWh</b><br>1.8.0: '+fmt(r.impPrev)+' → '+fmt(r.impCurr)+' = '+fmt(r.impKwh)+' kWh'+(mrMeter(r.meter).projects.length>1?'<br>'+mrMeter(r.meter).projects.map(function(p){return esc(pName(p))+': '+fmt(mrExpOf(r,p),2)+' / '+fmt(mrImpOf(r,p),2)+' kWh';}).join('<br>'):'');
+  $('mrHeadSum').innerHTML='<b>'+esc(mrMeterName(mrMeter(r.meter)))+' · '+mLabel(r.month)+'</b><br>'+mrRegs(mrMeter(r.meter)).E+' · '+mt('exp')+': '+fmt(r.expPrev)+' → '+fmt(r.expCurr)+' = <b>'+fmt(r.expKwh)+' kWh</b><br>'+mrRegs(mrMeter(r.meter)).I+' · '+mt('imp')+': '+fmt(r.impPrev)+' → '+fmt(r.impCurr)+' = '+fmt(r.impKwh)+' kWh'+(mrMeter(r.meter).projects.length>1?'<br>'+mrMeter(r.meter).projects.map(function(p){return esc(pName(p))+': '+fmt(mrExpOf(r,p),2)+' / '+fmt(mrImpOf(r,p),2)+' kWh';}).join('<br>'):'');
   $('mrHeadNameBox').hidden=mode!=='approve';$('mrHead').hidden=false;}
 $('mrHeadCancel').onclick=function(){$('mrHead').hidden=true;};
 $('mrHeadGo').onclick=function(){var p=MR.pending,pw=$('mrHeadPw').value;$('mrHeadGo').disabled=true;
@@ -1372,8 +1376,8 @@ function lbStep(d){if(LB.list.length<2)return;LB.i=(LB.i+d+LB.list.length)%LB.li
 /* ---------- view ---------- */
 var _phCache={};
 function mrLoadPhoto(id,cb){if(_phCache[id])return cb(_phCache[id]);API.photo(id).then(function(d){_phCache[id]=d;cb(d);}).catch(function(){});}
-function mrView(r){var m=mrMeter(r.meter),sh=m.projects.length>1;
-  var al=sh?'<tr><th>'+mt('alloc')+'</th><td>'+m.projects.map(function(p){return esc(pName(p))+': 2.8.0 <b>'+fmt(mrExpOf(r,p),2)+'</b> · 1.8.0 '+fmt(mrImpOf(r,p),2)+' kWh'+(mrDocOf(r,p)?' · '+esc(mrDocOf(r,p)):'');}).join('<br>')+'</td></tr>':'';
+function mrView(r){var m=mrMeter(r.meter),sh=m.projects.length>1;MR.reg=mrRegs(m);
+  var al=sh?'<tr><th>'+mt('alloc')+'</th><td>'+m.projects.map(function(p){return esc(pName(p))+': '+MR.reg.E+' <b>'+fmt(mrExpOf(r,p),2)+'</b> · '+MR.reg.I+' '+fmt(mrImpOf(r,p),2)+' kWh'+(mrDocOf(r,p)?' · '+esc(mrDocOf(r,p)):'');}).join('<br>')+'</td></tr>':'';
   $('mrViewBody').innerHTML='<h3>'+esc(mt('edTitle',mrMeterName(m),mLabel(r.month)))+'</h3><div style="margin:6px 0 10px">'+(sh?m.projects.map(function(p){return '<div><b>'+esc(pName(p))+'</b> '+mrStatusHTML(r,p)+'</div>';}).join(''):mrStatusHTML(r))+'</div>'+
     '<table class="list" style="min-width:0"><tr><th>'+mt('readDate')+'</th><td>'+mrLaoDate(r.readDate)+(!sh&&r.docNo?' · '+esc(r.docNo):'')+'</td></tr>'+
     '<tr><th>'+mt('sec28')+'</th><td>'+fmt(r.expPrev)+' → '+fmt(r.expCurr)+' × '+r.mult+' = <b>'+fmt(r.expKwh,2)+' kWh</b></td></tr>'+
@@ -1384,7 +1388,7 @@ function mrView(r){var m=mrMeter(r.meter),sh=m.projects.length>1;
     '<h4 style="margin:12px 0 6px">'+mt('photos')+'</h4><div class="mrph" id="mrPhA">'+(r.meterPhotos.length?'':'<span class="empty">'+mt('noPhoto')+'</span>')+'</div>'+
     (sh?m.projects:[null]).map(function(p,i){var l=r.signedPhotos.filter(function(x){return !p||x.kind.indexOf('signed:'+p+':')===0;});return l.length?'<h4 style="margin:12px 0 6px">'+(p?mt('signedP',pName(p)):mt('signed'))+'</h4><div class="mrph" id="mrPhS'+i+'"></div>':'';}).join('');
   var put=function(box,list){list.forEach(function(p){var d=document.createElement('div');d.className='ph';d.textContent=mt('loadingPh');$(box).appendChild(d);
-    mrLoadPhoto(p.id,function(src){d.innerHTML='<img class="zoomable" src="'+src+'" alt=""><span>'+(p.kind==='exp'?'2.8.0':p.kind==='imp'?'1.8.0':'')+'</span>';});});};
+    mrLoadPhoto(p.id,function(src){d.innerHTML='<img class="zoomable" src="'+src+'" alt=""><span>'+(p.kind==='exp'?MR.reg.E:p.kind==='imp'?MR.reg.I:'')+'</span>';});});};
   put('mrPhA',r.meterPhotos);(sh?m.projects:[null]).forEach(function(p,i){if($('mrPhS'+i))put('mrPhS'+i,r.signedPhotos.filter(function(x){return !p||x.kind.indexOf('signed:'+p+':')===0;}));});
   var a='',ps=sh?m.projects:[null];
   if(r.status!=='pending')a+=ps.map(function(p){return '<button class="btn" data-v="print"'+(p?' data-p="'+p+'"':'')+'>'+(p?mt('printP',pName(p)):mt('print'))+'</button>';}).join('');
@@ -1412,7 +1416,7 @@ function mrCertHTML(r,m,p){var logo=(document.querySelector('.brand img.vs')||{}
   '<div class="ttl">'+(logo?'<img src="'+logo+'"><br>':'')+'ໃບບັນທຶກການວັດແທກ ພະລັງງານໄຟຟ້າ<br>ລະຫວ່າງ<br>ບໍລິສັດ ວີເອັສ ໂຊລ່າວັນ ຈຳກັດ ກັບ ລັດວິສາຫະກິດໄຟຟ້າລາວ ມະຫາຊົນ<br>ທີ່'+esc(plant)+' '+esc(m.site)+'<br>'+esc(m.line)+'<br>ປະຈຳເດືອນ '+mon+' ( '+from+' ຫາວັນທີ '+to+' )</div>'+
   '<div class="r">ເລກທີ '+(doc?esc(doc):'................')+'<br>'+esc(m.city||'ນະຄອນຫຼວງວຽງຈັນ')+', ວັນທີ ................</div></div>'+
   '<table class="t"><tr><th rowspan="3" style="width:13%">ອ່ານທີ່ '+esc(plant)+'<br>ເວລາ 24:00h ວັນທີ '+ld+'</th><th colspan="10">ໝໍ້ນັບໄຟ '+(m.meterNo?'ນ້ຳເບີ '+esc(m.meterNo):'')+(sh?' (ກົງເຕີລວມ ໃຊ້ຮ່ວມກັບ '+esc(others)+')':'')+'</th></tr>'+
-  '<tr><th colspan="5">ໂຮງງານຜະລິດໄຟຟ້າ ສົ່ງໄຟໃຫ້ ຟຟລ (2.8.0)</th><th colspan="5">ໂຮງງານຜະລິດໄຟຟ້າ ຮັບໄຟຈາກ ຟຟລ (1.8.0)</th></tr>'+
+  '<tr><th colspan="5">ໂຮງງານຜະລິດໄຟຟ້າ ສົ່ງໄຟໃຫ້ ຟຟລ ('+mrRegs(m).E+')</th><th colspan="5">ໂຮງງານຜະລິດໄຟຟ້າ ຮັບໄຟຈາກ ຟຟລ ('+mrRegs(m).I+')</th></tr>'+
   '<tr><th>1<br>ເລກຄັ້ງນີ້</th><th>2<br>ເລກຄັ້ງກ່ອນ</th><th>3=(1-2)<br>ຜົນລົບ</th><th>4<br>ຕົວຄູນ</th><th>5=3*4<br>kWh</th><th>6<br>ເລກຄັ້ງນີ້</th><th>7<br>ເລກຄັ້ງກ່ອນ</th><th>8=(6-7)<br>ຜົນລົບ</th><th>9<br>ຕົວຄູນ</th><th>10=8*9<br>kWh</th></tr>'+
   meterRow+projRow+'</table>'+
   (sh?'<div class="nt">ໝາຍເຫດ: ໝໍ້ນັບໄຟ ນ້ຳເບີ '+esc(m.meterNo)+' ໃຊ້ຮ່ວມກັນ. ພະລັງງານຂອງ '+esc(PMAP[p].lo)+' '+PMAP[p].mw+'MW ໃນເດືອນນີ້ = <b>'+fmt(mrExpOf(r,p))+' kWh</b> (ສົ່ງໃຫ້ ຟຟລ) ແລະ <b>'+fmt(mrImpOf(r,p))+' kWh</b> (ຮັບຈາກ ຟຟລ) ຕາມການແບ່ງ; ຜົນລວມທຸກໂຄງການເທົ່າກັບຕົວເລກກົງເຕີ.</div>':'')+
